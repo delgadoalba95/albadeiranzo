@@ -7,29 +7,78 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <title>Reserva tu sesión 1:1 — Alba D. Iranzo</title>
 <meta name="description" content="Reserva tu sesión 1:1 de 60 minutos con Alba D. Iranzo.">
-<link rel="canonical" href="https://calendar.app.google/Qi6jdHwimDnhW5HQ6">
-<meta http-equiv="refresh" content="0; url=https://calendar.app.google/Qi6jdHwimDnhW5HQ6">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#F7F4EE;--ink:#141D2B;--ink-soft:#4A5668;--accent:#1E6A54;--on-accent:#F7F4EE}
-  @media(prefers-color-scheme:dark){:root{--bg:#0F1621;--ink:#ECE7DC;--ink-soft:#AEB8C8;--accent:#5FC0A1;--on-accent:#0B1620}}
+  :root{
+    --bg:#F7F4EE;--surface:#FFFFFF;--ink:#141D2B;--ink-soft:#4A5668;
+    --accent:#1E6A54;--accent-strong:#17543F;--on-accent:#F7F4EE;
+    --rule:#E2DCD0;--shadow:rgba(20,29,43,.45)
+  }
+  @media(prefers-color-scheme:dark){
+    :root{
+      --bg:#0F1621;--surface:#16202E;--ink:#ECE7DC;--ink-soft:#AEB8C8;
+      --accent:#5FC0A1;--accent-strong:#7BD3B7;--on-accent:#0B1620;
+      --rule:#27323F;--shadow:rgba(0,0,0,.6)
+    }
+  }
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink)}
-  body{font-family:"Public Sans",ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
-  h1{font-family:"Newsreader",ui-serif,Georgia,serif;font-weight:600;font-size:1.5rem;margin:0 0 .6rem}
-  p{color:var(--ink-soft);margin:0 0 1.4rem}
-  a{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;padding:13px 26px;border-radius:999px}
-  .marca{font-family:"Newsreader",serif;font-weight:600;margin-bottom:1.6rem;display:block}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font-family:"Public Sans",ui-sans-serif,system-ui,sans-serif;line-height:1.6}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header{padding:26px 0;border-bottom:1px solid var(--rule)}
+  .marca{font-family:"Newsreader",ui-serif,Georgia,serif;font-weight:600;font-size:1.15rem}
   .marca span{color:var(--accent)}
+  main{padding:clamp(34px,6vw,56px) 0 60px;text-align:center}
+  h1{font-family:"Newsreader",ui-serif,Georgia,serif;font-weight:600;font-size:clamp(1.7rem,4.4vw,2.4rem);line-height:1.2;margin:0 0 .5rem}
+  .sub{color:var(--ink-soft);max-width:34em;margin:0 auto 10px}
+  .datos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center;padding:0;margin:20px 0 0}
+  .datos li{font-size:.9rem;color:var(--ink-soft);border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:5px 14px}
+  /* El aviso que evita el "no se puede reservar": Google abre siempre
+     en la semana actual, y si esa semana esta llena parece que no hay nada. */
+  .aviso{display:flex;gap:12px;text-align:left;max-width:38em;margin:26px auto 0;padding:14px 18px;border-radius:12px;border:1px solid var(--rule);background:color-mix(in srgb,var(--accent) 9%,var(--surface));color:var(--ink-soft);font-size:.94rem}
+  .aviso b{color:var(--ink)}
+  .aviso .ico{color:var(--accent);font-weight:700}
+  .cal{margin:28px auto 0;max-width:820px;border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--surface);box-shadow:0 18px 40px -32px var(--shadow)}
+  .cal iframe{width:100%;height:780px;border:0;display:block}
+  @media(max-width:600px){.cal iframe{height:700px}}
+  .alterna{margin:22px 0 0;font-size:.93rem;color:var(--ink-soft)}
+  .alterna a{color:var(--accent);font-weight:600}
+  footer{border-top:1px solid var(--rule);padding:22px 0;text-align:center;font-size:.85rem;color:var(--ink-soft)}
+  footer a{color:var(--ink-soft)}
 </style>
 </head>
 <body>
-  <main>
-    <span class="marca">Alba <span>D. Iranzo</span></span>
-    <h1>Te llevo a mi calendario…</h1>
-    <p>Si no pasa nada en un segundo, entra desde aquí.</p>
-    <a href="https://calendar.app.google/Qi6jdHwimDnhW5HQ6">Reservar mi sesión</a>
-  </main>
-  <script>location.replace('https://calendar.app.google/Qi6jdHwimDnhW5HQ6');</script>
+
+<header>
+  <div class="wrap"><span class="marca">Alba <span>D. Iranzo</span></span></div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h1>Reserva tu sesión 1:1</h1>
+    <p class="sub">Sesión multidisciplinar de acompañamiento holístico. Elige abajo el día y la hora que mejor te vengan.</p>
+    <ul class="datos">
+      <li>60 minutos</li>
+      <li>Por Google Meet</li>
+      <li>Te envío el enlace de pago al reservar</li>
+    </ul>
+
+    <p class="aviso">
+      <span class="ico" aria-hidden="true">i</span>
+      <span>El calendario se abre siempre en la semana de hoy. <b>Si la ves vacía no es un fallo:</b> esos días ya están ocupados. Pulsa <b>«Ir a la siguiente fecha disponible»</b> o la flecha <b>›</b> y verás los primeros huecos libres.</span>
+    </p>
+
+    <div class="cal">
+      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3rREaMwAbKzj2VYnM15KoBPH_GKiye5AJBfyjnRdOrlhzvneeD232x0mJQgh-rXHf3GohvcN9Z?gv=true" title="Reserva tu sesión 1:1 con Alba D. Iranzo" loading="lazy"></iframe>
+    </div>
+
+    <p class="alterna">¿No te carga el calendario? <a href="https://calendar.app.google/Qi6jdHwimDnhW5HQ6">Ábrelo en una pestaña nueva</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Alba D. Iranzo · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></div>
+</footer>
+
 </body>
 </html>
