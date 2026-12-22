@@ -87,8 +87,10 @@
 
   .reserva{text-align:center}
   .reserva p{max-width:30em;margin-left:auto;margin-right:auto}
-  .cal iframe{width:100%;height:760px;border:0;display:block}
-  .cal{margin:22px auto 0;max-width:760px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:var(--surface);box-shadow:0 16px 36px -30px var(--shadow)}
+  .cal iframe{width:100%;height:760px;border:0;display:block;background:#FFFFFF;color-scheme:light}
+  /* El embed de Google se dibuja siempre en claro y con fondo transparente:
+     sobre una tarjeta oscura su texto negro no se lee. Blanco siempre. */
+  .cal{margin:22px auto 0;max-width:760px;border-radius:12px;overflow:hidden;border:1px solid var(--rule);background:#FFFFFF;box-shadow:0 16px 36px -30px var(--shadow)}
   .pasos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
   .pasos li{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
   .pasos b{display:block;font-family:"Newsreader",serif;font-size:1.1rem;margin-bottom:.25rem}
