@@ -73,6 +73,22 @@
   .hero .bajada{max-width:46ch;margin:28px auto 36px;color:#E3D3D0;font-size:clamp(1.02rem,2.4vw,1.16rem)}
   .luna{display:block;width:46px;height:46px;margin:0 auto 22px;opacity:.9}
   .firmita{margin-top:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#B6A0A3}
+  /* Fotos sueltas en el hero. El overflow del hero las corta por el borde:
+     esa es la gracia, que no quede todo recto. */
+  .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .deco>*{position:absolute;box-shadow:0 26px 60px -28px rgba(0,0,0,.8)}
+  .deco-foto{left:5%;bottom:-46px;width:216px;height:160px;object-fit:cover;border-radius:10px;border:1px solid rgba(232,201,207,.28);transform:rotate(-7deg)}
+  .deco-frase{right:5%;bottom:-40px;width:228px;margin:0;padding:24px 22px 64px;border-radius:10px;border:1px solid rgba(232,201,207,.3);transform:rotate(5deg);background:url(fotos/atardecer.jpg) center 45%/cover}
+  .deco-frase p{font-family:var(--serif);font-size:1.16rem;line-height:1.28;color:var(--crema);margin:0;text-shadow:0 2px 16px rgba(33,21,24,.85)}
+  .deco-frase em{color:#F6D7DC}
+  /* En movil no hay sitio para las dos: dejamos la foto-frase, centrada y
+     en el flujo, para no perder el aire de Pinterest. */
+  @media(max-width:1060px){
+    .deco{position:static;z-index:2;display:flex;justify-content:center;padding:0 24px 10px}
+    .deco>*{position:static}
+    .deco-foto{display:none}
+    .deco-frase{width:min(270px,82%);transform:rotate(-3deg);padding:22px 20px 26px}
+  }
 
   /* secciones */
   section{padding:clamp(66px,10vw,112px) 0}
@@ -82,8 +98,8 @@
      Siempre con un velo encima para que el texto mantenga contraste. */
   .banda{position:relative;background:var(--arena) center/cover no-repeat;isolation:isolate}
   .banda::before{content:"";position:absolute;inset:0;z-index:-1}
-  .banda-cita{background-image:url(fotos/libertad.jpg);background-position:center 38%}
-  .banda-cita::before{background:linear-gradient(180deg,rgba(33,21,24,.52),rgba(33,21,24,.64))}
+  .banda-cita{background-image:url(fotos/atardecer.jpg);background-position:center 42%}
+  .banda-cita::before{background:linear-gradient(180deg,rgba(33,21,24,.34),rgba(33,21,24,.56))}
   .banda-cita .cita{position:relative;color:var(--crema);text-shadow:0 2px 24px rgba(33,21,24,.5)}
   .banda-cita .cita span{color:var(--rosa)}
   .numero.banda{background-image:url(fotos/flores.jpg);background-position:76% 50%}
@@ -200,6 +216,13 @@
     <a class="btn btn-lg btn-claro" href="#llamada">Reservar una llamada de 20 minutos</a>
     <p class="firmita">Gratis · Entiende qué dirección tomar</p>
   </div>
+
+  <div class="deco" aria-hidden="true">
+    <img class="deco-foto" src="fotos/hibisco.jpg" alt="" width="800" height="531" loading="lazy">
+    <figure class="deco-frase">
+      <p>El sol no pide permiso<br>para brillar.<br><em>Tú tampoco deberías.</em></p>
+    </figure>
+  </div>
 </header>
 
 <section id="historia">
@@ -208,7 +231,7 @@
      <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
      <figure class="tarjeta-frase">
        <img src="fotos/ramo.jpg" alt="" width="675" height="900" loading="lazy">
-       <figcaption>Lo que a ti te sale natural, a otro le cuesta la vida. Empieza por ahí.</figcaption>
+       <figcaption>La suerte acompaña a los valientes.</figcaption>
      </figure>
    </div>
    <div class="historia">
