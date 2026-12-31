@@ -70,7 +70,8 @@
   .hero-in{position:relative;z-index:2;padding:clamp(40px,7vw,76px) 0 clamp(60px,10vw,104px);text-align:center}
   .hero .cejilla{color:var(--rosa)}
   .hero h1{max-width:16ch;margin:0 auto}
-  .hero .bajada{max-width:46ch;margin:28px auto 36px;color:#E3D3D0;font-size:clamp(1.02rem,2.4vw,1.16rem)}
+  .hero .bajada{max-width:46ch;margin:28px auto 0;color:#E3D3D0;font-size:clamp(1.02rem,2.4vw,1.16rem)}
+  .hero .bajada-2{margin:14px auto 36px}
   .luna{display:block;width:46px;height:46px;margin:0 auto 22px;opacity:.9}
   .firmita{margin-top:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#B6A0A3}
   /* Fotos sueltas en el hero. El overflow del hero las corta por el borde:
@@ -109,15 +110,13 @@
   .cita{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.32;text-align:center;max-width:26ch;margin:0 auto}
   .cita span{color:var(--vino);font-style:italic}
 
-  .historia-grid{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(32px,5vw,60px);align-items:start}
-  @media(max-width:860px){.historia-grid{grid-template-columns:1fr;gap:34px}.retrato{max-width:300px}}
-  .col-foto{display:grid;gap:22px}
-  /* tarjeta pequena con foto y frase, para que la columna no se quede coja */
-  .tarjeta-frase{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--surface)}
-  .tarjeta-frase img{display:block;width:100%;height:190px;object-fit:cover;filter:saturate(.92)}
-  .tarjeta-frase figcaption{font-family:var(--serif);font-size:1.02rem;line-height:1.35;color:var(--tinta);padding:16px 18px 18px}
-  @media(max-width:860px){.col-foto{grid-template-columns:1fr 1fr;align-items:start}.tarjeta-frase img{height:150px}}
-  @media(max-width:560px){.col-foto{grid-template-columns:1fr}.tarjeta-frase{max-width:300px}}
+  .wrap-historia{max-width:860px;margin:0 auto;padding:0 24px}
+  /* El retrato flota: el texto lo rodea y sigue por debajo, sin dejar hueco. */
+  .historia .retrato{float:left;width:290px;margin:8px 36px 22px 0}
+  .historia::after{content:"";display:block;clear:both}
+  @media(max-width:700px){
+    .historia .retrato{float:none;width:min(290px,80%);margin:22px auto 26px}
+  }
   .retrato{position:relative;border-radius:200px 200px 16px 16px;overflow:hidden;border:1px solid var(--linea);background:var(--arena)}
   .retrato img{display:block;width:100%;height:auto;filter:sepia(.22) saturate(.88) contrast(1.02)}
   /* velo vino para que el retrato entre en la paleta sin retocar la foto */
@@ -212,7 +211,8 @@
     </svg>
     <p class="cejilla">Alba D. Iranzo</p>
     <h1>Una bruja operando en <em>mercados financieros</em></h1>
-    <p class="bajada">Consultora estratégica a la que le flipa usar herramientas holísticas en su camino profesional. Te acompaño a convertirte en tu mejor versión, a nivel material y emocional.</p>
+    <p class="bajada">Consultora estratégica e inversora a la que le flipa usar herramientas holísticas en su camino profesional.</p>
+    <p class="bajada bajada-2">Te acompaño a convertirte en tu mejor versión, a nivel material y emocional.</p>
     <a class="btn btn-lg btn-claro" href="#llamada">Reservar una llamada de 20 minutos</a>
     <p class="firmita">Gratis · Entiende qué dirección tomar</p>
   </div>
@@ -226,17 +226,11 @@
 </header>
 
 <section id="historia">
-  <div class="wrap historia-grid">
-   <div class="col-foto">
-     <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
-     <figure class="tarjeta-frase">
-       <img src="fotos/ramo.jpg" alt="" width="675" height="900" loading="lazy">
-       <figcaption>La suerte acompaña a los valientes.</figcaption>
-     </figure>
-   </div>
+  <div class="wrap wrap-historia">
    <div class="historia">
     <p class="cejilla">Mi historia</p>
     <h2>Lo he probado todo en una búsqueda de <em class="acento">respuestas</em></h2>
+    <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
     <p style="margin-top:28px">Constelaciones familiares, biodescodificación, numerología, astrología, árbol transgeneracional. No por moda: por entender por qué hago lo que hago y cuál es mi misión en esta vida.</p>
     <p>Cada herramienta me daba algo desde lo que construir. Hasta que me di cuenta de que no tenía que elegir solo una, que podía quedarme con todas y con lo que me aportaba cada una, para complementar mi trabajo y mi vida de una forma distinta.</p>
     <p>Vengo de la banca de inversión y de la consultoría estratégica. Llevo más de quince años leyendo empresas por sus números. Y resulta que las mismas preguntas que le hago a un balance —qué sostiene esto, de dónde viene, hacia dónde empuja— son las que funcionan con una persona.</p>
@@ -302,7 +296,7 @@
         </div>
 
         <div class="descarga">
-          <canvas id="lienzo" width="1220" height="1480"></canvas>
+          <canvas id="lienzo" width="1000" height="1480"></canvas>
           <p class="previa-tit">Tu mapa de los 22 arquetipos</p>
           <img id="previa" alt="Tu mapa de los 22 arquetipos">
           <a class="btn" id="bajar" download="mapa-de-los-arquetipos.png">Descargar mi mapa completo</a>
@@ -424,23 +418,23 @@
   };
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
                "agosto","septiembre","octubre","noviembre","diciembre"];
-  var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#9C8488";
+  var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#9C8488", VERDE="#2F7D62";
 
   // --- Dibujo del mapa --------------------------------------------------
   // Misma reja que el mapa original: cinco columnas y ocho filas.
-  var XL=170, X1=390, XC=600, X2=810, XR=1020, XF=1108;
+  var XL=196, X1=350, XC=480, X2=610, XR=764, XF=872;
   var Y_ISO=300, Y_TOP=392, Y_R1=512, Y_NE=610, Y_MID=742, Y_ND=874, Y_R2=972, Y_BOT=1092;
-  var RADIO=40;
+  var RADIO=37;
 
   function rotulo(cx, txt, x, y){
     var palabras = txt.split(" "), linea="", lineas=[];
     for(var i=0;i<palabras.length;i++){
       var prueba = linea ? linea + " " + palabras[i] : palabras[i];
-      if(cx.measureText(prueba).width > 150 && linea){ lineas.push(linea); linea = palabras[i]; }
+      if(cx.measureText(prueba).width > 118 && linea){ lineas.push(linea); linea = palabras[i]; }
       else linea = prueba;
     }
     if(linea) lineas.push(linea);
-    for(var j=0;j<lineas.length;j++) cx.fillText(lineas[j], x, y + j*20);
+    for(var j=0;j<lineas.length;j++) cx.fillText(lineas[j], x, y + j*17);
   }
 
   function circulo(cx, x, y, valor, etiqueta){
@@ -449,23 +443,28 @@
     cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
     var txt = muestra(valor);
     cx.fillStyle = TINTA;
-    cx.font = (txt.length > 3 ? '26px' : '34px') + ' "Instrument Serif", Georgia, serif';
-    cx.fillText(txt, x, y + (txt.length > 3 ? 9 : 12));
-    cx.fillStyle = TENUE; cx.font = '500 15px Inter, sans-serif';
-    rotulo(cx, etiqueta, x, y + RADIO + 26);
+    cx.font = (txt.length > 3 ? '24px' : '32px') + ' "Instrument Serif", Georgia, serif';
+    cx.fillText(txt, x, y + (txt.length > 3 ? 8 : 11));
+    cx.fillStyle = TENUE; cx.font = '500 13px Inter, sans-serif';
+    rotulo(cx, etiqueta, x, y + RADIO + 24);
   }
 
   function triangulo(cx, x, y, valor, etiqueta, abajo, relleno){
-    var h = 52, w = 48, s = abajo ? 1 : -1;
+    // abajo = el vertice apunta hacia abajo, asi que la parte ancha esta arriba
+    var h = 74, w = 54, s = abajo ? 1 : -1;
+    var cy = y - s*h/2;                       // centro de la base
     cx.beginPath();
-    cx.moveTo(x - w, y - s*h/2); cx.lineTo(x + w, y - s*h/2); cx.lineTo(x, y + s*h/2);
+    cx.moveTo(x - w, cy); cx.lineTo(x + w, cy); cx.lineTo(x, y + s*h/2);
     cx.closePath();
     cx.fillStyle = relleno; cx.fill();
     cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
-    cx.fillStyle = CREMA; cx.font = '30px "Instrument Serif", Georgia, serif';
-    cx.fillText(muestra(valor), x, y + (abajo ? -4 : 8));
-    cx.fillStyle = TENUE; cx.font = '500 15px Inter, sans-serif';
-    rotulo(cx, etiqueta, x, y + 52);
+    var txt = muestra(valor);
+    cx.fillStyle = CREMA;
+    cx.font = (txt.length > 3 ? '22px' : '30px') + ' "Instrument Serif", Georgia, serif';
+    // el numero va cerca de la base, que es donde hay anchura de sobra
+    cx.fillText(txt, x, cy + s*(txt.length > 3 ? 22 : 26));
+    cx.fillStyle = TENUE; cx.font = '500 13px Inter, sans-serif';
+    rotulo(cx, etiqueta, x, y + 54);
   }
 
   function linea(cx, x1, y1, x2, y2){
@@ -480,17 +479,17 @@
     cx.textAlign = "center";
 
     cx.fillStyle = TINTA; cx.font = '56px "Instrument Serif", Georgia, serif';
-    cx.fillText("Mapa de los Arquetipos", W/2, 120);
+    cx.fillText("Mapa de los Arquetipos", W/2, 118);
     cx.fillStyle = VINO; cx.font = '400 24px Inter, sans-serif';
     cx.fillText("Fecha de nacimiento: " + fecha, W/2, 170);
 
     // la mitad de abajo del mapa es la zona de la Mascara
     cx.fillStyle = "rgba(172,56,87,.06)";
-    cx.fillRect(60, Y_MID, W - 120, H - Y_MID - 200);
+    cx.fillRect(54, Y_MID, W - 108, H - Y_MID - 190);
     cx.textAlign = "left";
     cx.fillStyle = VINO; cx.font = 'italic 30px "Instrument Serif", Georgia, serif';
-    cx.fillText("Espejo", 70, 250);
-    cx.fillText("Máscara", 70, H - 170);
+    cx.fillText("Espejo", 64, 250);
+    cx.fillText("Máscara", 64, H - 160);
     cx.textAlign = "center";
 
     // las lineas van primero, para que los circulos las tapen
@@ -519,11 +518,11 @@
     circulo(cx, X2, Y_R1, m.ces, "C.E.S.");
     circulo(cx, XF, Y_R1 - 20, m.busqEmo, "Búsqueda Emocional");
     circulo(cx, XC, Y_NE, m.ne, "Nudo Emocional");
-    triangulo(cx, XL, Y_MID, m.res, "Resistencia", false, VINO);
+    triangulo(cx, XL, Y_MID, m.res, "Resistencia", true, VINO);
     circulo(cx, X1, Y_MID, m.dia,  "Día");
     circulo(cx, XC, Y_MID, m.mes,  "Mes");
     circulo(cx, X2, Y_MID, m.anio, "Año");
-    triangulo(cx, XR, Y_MID, m.pp, "Personalidad Profunda", true, TINTA);
+    triangulo(cx, XR, Y_MID, m.pp, "Personalidad Profunda", false, VERDE);
     circulo(cx, XC, Y_ND, m.nd, "Nudo de Dolor");
     circulo(cx, X1, Y_R2, m.cid, "C.I.D.");
     circulo(cx, X2, Y_R2, m.ced, "C.E.D.");
@@ -532,9 +531,9 @@
     circulo(cx, XR, Y_BOT, m.huida,  "Huida");
 
     cx.strokeStyle = "rgba(33,21,24,.18)"; cx.lineWidth = 1.4;
-    cx.beginPath(); cx.moveTo(180, H-130); cx.lineTo(W-180, H-130); cx.stroke();
+    cx.beginPath(); cx.moveTo(150, H-120); cx.lineTo(W-150, H-120); cx.stroke();
     cx.fillStyle = VINO; cx.font = '500 20px Inter, sans-serif';
-    cx.fillText("ALBA D. IRANZO · ALBADEIRANZO.COM", W/2, H-86);
+    cx.fillText("ALBA D. IRANZO · ALBADEIRANZO.COM", W/2, H-78);
   }
 
   // --- Calculadora ------------------------------------------------------
