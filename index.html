@@ -144,6 +144,11 @@
 
   /* llamada */
   .llamada{text-align:center}
+  .dos-partes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0 0;text-align:left}
+  @media(max-width:620px){.dos-partes{grid-template-columns:1fr}}
+  .parte{background:var(--surface);border:1px solid var(--linea);border-radius:14px;padding:20px 22px}
+  .parte p{margin:0;color:var(--tinta-suave);font-size:.95rem;line-height:1.6}
+  .et-parte{font-family:var(--sans);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--vino);margin:0 0 8px !important}
   .pasos{list-style:none;padding:0;margin:40px auto 40px;max-width:560px;text-align:left;counter-reset:p}
   .pasos li{counter-increment:p;position:relative;padding:0 0 22px 52px}
   .pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;border:1px solid var(--vino);color:var(--vino);font-family:var(--serif);font-size:1.05rem;display:grid;place-items:center}
@@ -274,7 +279,19 @@
   <div class="wrap estrecho">
     <p class="cejilla">El siguiente paso</p>
     <h2>Una llamada de <em class="acento">20 minutos</em></h2>
-    <p style="color:var(--tinta-suave);margin-top:18px">Veinte minutos para mirar tu caso de verdad. Acabemos trabajando juntos o no, sales de la llamada sabiendo qué te está frenando y por dónde empezar. Eso te lo llevas igual.</p>
+    <p style="color:var(--tinta-suave);margin-top:18px">Veinte minutos para mirar tu caso de verdad. Acabemos trabajando juntos o no, sales de la llamada sabiendo hacia dónde dirigirte. Eso te lo llevas igual.</p>
+    <p style="color:var(--tinta-suave)">Te acompaño en lo que necesites: estrategia de ventas, crecimiento, o la parte más espiritual y de autoconocimiento. Miro cada caso y decido con qué herramientas se trabaja.</p>
+
+    <div class="dos-partes">
+      <div class="parte">
+        <p class="et-parte">La parte material</p>
+        <p>Administración de empresas, estrategia numérica, análisis fundamental y técnico, crecimiento y ventas.</p>
+      </div>
+      <div class="parte">
+        <p class="et-parte">La parte espiritual</p>
+        <p>Autoconocimiento, psicología, coaching, astrología, diseño humano, numerología, árbol transgeneracional.</p>
+      </div>
+    </div>
 
     <ol class="pasos">
       <li><b>Me cuentas dónde estás</b><span>Qué te ha traído hasta aquí y qué llevas tiempo dando vueltas.</span></li>
