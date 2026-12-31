@@ -77,6 +77,17 @@
   section{padding:clamp(66px,10vw,112px) 0}
   .sep{border:0;border-top:1px solid var(--linea);margin:0}
 
+  /* Fotos de ambiente (Pexels, licencia libre para uso comercial).
+     Siempre con un velo encima para que el texto mantenga contraste. */
+  .banda{position:relative;background:var(--arena) center/cover no-repeat;isolation:isolate}
+  .banda::before{content:"";position:absolute;inset:0;z-index:-1}
+  .banda-clara{background-image:url(fotos/lino.jpg);background-position:28% 58%}
+  .banda-clara::before{background:rgba(247,237,234,.8)}
+  .banda-clara .cita{position:relative}
+  .numero.banda{background-image:url(fotos/incienso.jpg);background-position:72% 38%}
+  .numero.banda::before{background:linear-gradient(100deg,rgba(33,21,24,.97) 0%,rgba(33,21,24,.93) 42%,rgba(33,21,24,.66) 100%)}
+  .numero.banda .wrap{position:relative}
+
   .cita{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.3;text-align:center;max-width:22ch;margin:0 auto}
   .cita span{color:var(--vino);font-style:italic}
 
@@ -189,7 +200,7 @@
 
 <hr class="sep">
 
-<section>
+<section class="banda banda-clara">
   <div class="wrap">
     <p class="cita">No hay que elegir <span>solo una</span>. Me quedo con lo que me da cada una.</p>
   </div>
@@ -217,7 +228,7 @@
   </div>
 </section>
 
-<section class="numero" id="numerologia">
+<section class="numero banda" id="numerologia">
   <div class="wrap">
     <p class="cejilla">Pruébalo tú</p>
     <h2>Saca tu carta de <em class="acento">numerología</em></h2>
