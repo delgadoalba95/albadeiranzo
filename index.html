@@ -81,11 +81,11 @@
      Siempre con un velo encima para que el texto mantenga contraste. */
   .banda{position:relative;background:var(--arena) center/cover no-repeat;isolation:isolate}
   .banda::before{content:"";position:absolute;inset:0;z-index:-1}
-  .banda-cita{background-image:url(fotos/mar.jpg);background-position:center 62%}
-  .banda-cita::before{background:linear-gradient(180deg,rgba(33,21,24,.4),rgba(33,21,24,.62))}
+  .banda-cita{background-image:url(fotos/agua.jpg);background-position:center 74%}
+  .banda-cita::before{background:linear-gradient(180deg,rgba(33,21,24,.52),rgba(33,21,24,.64))}
   .banda-cita .cita{position:relative;color:var(--crema);text-shadow:0 2px 24px rgba(33,21,24,.5)}
   .banda-cita .cita span{color:var(--rosa)}
-  .numero.banda{background-image:url(fotos/amapolas.jpg);background-position:84% 58%}
+  .numero.banda{background-image:url(fotos/campo.jpg);background-position:72% 62%}
   .numero.banda::before{background:linear-gradient(100deg,rgba(33,21,24,.97) 0%,rgba(33,21,24,.94) 48%,rgba(33,21,24,.7) 100%)}
   .numero.banda .wrap{position:relative}
 
@@ -125,7 +125,8 @@
   .aviso-calc{margin:16px 0 0;font-size:.82rem;color:#A98F93}
   .salida{margin:30px 0 0;display:none}
   .salida.vista{display:block}
-  .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:16px}
+  .cifra-sola{max-width:300px;margin:0 auto}
+  .cifra-sola .n{font-size:5rem}
   .cifra{background:rgba(247,237,234,.06);border:1px solid rgba(232,201,207,.2);border-radius:16px;padding:22px;text-align:center}
   .cifra .et{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa)}
   .cifra .n{font-family:var(--serif);font-size:3.6rem;line-height:1.05;margin:6px 0 4px;color:var(--crema)}
@@ -232,8 +233,8 @@
 <section class="numero banda" id="numerologia">
   <div class="wrap">
     <p class="cejilla">Pruébalo tú</p>
-    <h2>Saca tu carta de <em class="acento">numerología</em></h2>
-    <p class="intro" style="margin-top:18px">Solo con tu fecha de nacimiento. Tres números: el camino que viniste a recorrer, la herramienta con la que lo recorres y el momento en el que estás ahora mismo.</p>
+    <h2>Calcula tu <em class="acento">personalidad profunda</em></h2>
+    <p class="intro" style="margin-top:18px">Es el número que sale de tu fecha de nacimiento y habla de quién eres por debajo de lo que enseñas. Dentro del sistema de los 22 arquetipos.</p>
 
     <div class="calc">
       <form class="campo" id="form-num" novalidate>
@@ -247,29 +248,23 @@
       <p class="error-calc" id="error-num"></p>
 
       <div class="salida" id="salida">
-        <div class="cifras">
-          <div class="cifra"><div class="et">Camino de vida</div><div class="n" id="n-camino">—</div><div class="d">El recorrido de fondo</div></div>
-          <div class="cifra"><div class="et">Número del día</div><div class="n" id="n-dia">—</div><div class="d">Con qué lo recorres</div></div>
-          <div class="cifra"><div class="et">Año personal</div><div class="n" id="n-anio">—</div><div class="d" id="d-anio">Dónde estás ahora</div></div>
+        <div class="cifra cifra-sola">
+          <div class="et">Personalidad profunda</div>
+          <div class="n" id="n-pp">—</div>
+          <div class="d" id="d-pp"></div>
         </div>
         <div class="lectura">
-          <h3 id="t-lectura"></h3>
-          <p class="et-prof">Tu personalidad profunda</p>
           <p id="p-lectura"></p>
-        </div>
-        <div class="lectura" style="background:rgba(247,237,234,.05)">
-          <h3 id="t-anio"></h3>
-          <p id="p-anio"></p>
         </div>
 
         <div class="descarga">
           <canvas id="lienzo" width="1080" height="1350"></canvas>
           <p class="previa-tit">Tu carta, lista para guardar</p>
-          <img id="previa" alt="Previsualización de tu carta de numerología">
-          <a class="btn" id="bajar" download="carta-numerologia.png">Descargar mi carta en PNG</a>
+          <img id="previa" alt="Previsualización de tu carta">
+          <a class="btn" id="bajar" download="personalidad-profunda.png">Descargar mi carta en PNG</a>
         </div>
 
-        <p class="aviso-calc" style="margin-top:20px">Esto es una puerta de entrada, no un diagnóstico ni una predicción. Los números abren preguntas; las respuestas las pones tú. Si quieres mirarlo despacio y cruzado con el resto, para eso está la llamada.</p>
+        <p class="aviso-calc" style="margin-top:20px">Esto es una puerta de entrada, no un diagnóstico. El número abre la pregunta; el mapa entero y lo que significa para ti lo vemos en la llamada.</p>
       </div>
     </div>
   </div>
@@ -302,71 +297,44 @@
 (function(){
   "use strict";
 
-  // Reducción pitagórica: se suma dígito a dígito hasta quedar en 1-9,
-  // pero 11, 22 y 33 son números maestros y se paran ahí.
-  function reducir(n, conMaestros){
-    while(n > 9 && !(conMaestros && (n === 11 || n === 22 || n === 33))){
-      n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
-    }
+  // Sistema de los 22 arquetipos: los valores se quedan como están si son
+  // 22 o menos; si se pasan, se reducen sumando sus cifras.
+  function a22(n){
+    while(n > 22) n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
     return n;
   }
 
-  // titulo · personalidad profunda · resumen de una linea (el que va en el PNG)
-  var CAMINOS = {
-    1:["La que abre camino",
-       "Por dentro eres alguien que no sabe obedecer un camino que no ha elegido. Tienes una voluntad fuerte y una impaciencia que te empuja antes de tenerlo todo claro, y eso te ha hecho empezar cosas que todavía no existían. Debajo suele haber miedo a depender de alguien: por eso te cuesta pedir ayuda más que trabajar el doble.",
-       "Voluntad fuerte, impaciencia creadora y un miedo de fondo a depender de nadie."],
-    2:["La que une",
-       "Lees las habitaciones antes de entrar. Captas el estado de ánimo ajeno tan rápido que a veces lo confundes con el tuyo, y de ahí viene tu mayor don y tu mayor desgaste. Tu herida profunda es el rechazo: tiendes a ceder para que no se rompa el vínculo, y acabas desapareciendo dentro de los demás.",
-       "Sensibilidad finísima y la tentación de ceder para no romper el vínculo."],
-    3:["La voz",
-       "La expresión no es un extra en tu vida, es el canal. Cuando te callas se te nota en el cuerpo. Por fuera eres luz y ligereza; por dentro hay más intensidad de la que enseñas, y a veces usas el humor y la palabra para no tener que bajar al fondo del asunto.",
-       "Necesitas expresarte para estar bien, y a veces la palabra te sirve de escudo."],
-    4:["Los cimientos",
-       "Construyes despacio y lo que construyes aguanta. Debajo de tu método hay una necesidad de seguridad que viene de muy atrás, probablemente de casa. Te sientes responsable de sostener cosas que nadie te pidió sostener, y confundes la estructura con la rigidez cuando tienes miedo.",
-       "Necesidad honda de seguridad, que te hace fuerte y también rígida."],
-    5:["El movimiento",
-       "Libertad, cambio, varias vidas en una. Te apagas en lo que no se mueve. Tu intensidad es real, pero muchas veces el movimiento te sirve también para no quedarte quieta con lo que duele. Tu trabajo es terminar las cosas sin sentir que te encierran.",
-       "Vives del cambio, y a veces te mueves para no tener que parar."],
-    6:["El cuidado",
-       "Sostienes a otros casi sin pensarlo: familia, equipo, comunidad. Aprendiste pronto que cuidar era la manera de tener un sitio, y de ahí viene tanto tu generosidad como tu dificultad para recibir. Cargas con lo que no te toca y luego te enfadas en silencio.",
-       "Cuidas por instinto, y te cuesta recibir y soltar lo que no te toca."],
-    7:["La buscadora",
-       "Necesitas entender. Analizas, lees, te retiras a pensar, y tienes una intuición que no siempre te permites llamar así. Tu patrón es poner distancia: observar la vida en lugar de meterte dentro, porque desde la cabeza duele menos. Lo que sabes todavía no te lo has bajado al cuerpo.",
-       "Entiendes mucho y te metes poco: piensas la vida más que la habitas."],
-    8:["El poder material",
-       "Se te da ver el valor de las cosas: dinero, negocio, autoridad. Tienes una ambición que has aprendido a disimular porque alguna vez te la hicieron sentir fea. Tu nudo está en el poder: o lo coges del todo o lo rechazas del todo, y el punto medio es justo tu trabajo.",
-       "Ambición real y una relación de todo o nada con el poder y el dinero."],
-    9:["El cierre",
-       "Vienes con mucho recorrido detrás y se te nota: entiendes a la gente rápido y perdonas antes de tiempo. Tu tema es soltar. Te quedas en sitios y en vínculos que ya cerraron, y a veces te colocas en el papel de salvadora para no mirar lo tuyo.",
-       "Entiendes a todo el mundo y te cuesta soltar lo que ya terminó."],
-    11:["Maestro 11 · la intuición",
-       "Un 2 subido de voltaje. Percibes lo que otros no registran y llevas toda la vida dudando de si eso es real o te lo inventas. Esa duda es tu herida: te enseñaron a bajar la antena. Es incómodo de llevar hasta que lo aceptas y dejas de pedir permiso para saber lo que sabes.",
-       "Percibes más de lo que admites, y llevas años pidiendo permiso para saberlo."],
-    22:["Maestro 22 · la constructora",
-       "Un 4 con planos grandes. Ves posible lo que a otros les parece imposible y a la vez te paraliza el tamaño de lo que ves. Entre la visión y el ladrillo hay una distancia que te da vértigo, y por eso a veces te quedas en lo pequeño estando hecha para lo grande.",
-       "Ves a lo grande y te frena el tamaño de lo que ves."],
-    33:["Maestro 33 · la maestra",
-       "Un 6 llevado al extremo: cuidar enseñando. Tienes una capacidad real de sostener a otros, y el riesgo de usarla para no mirarte. Pide haber hecho tu propio trabajo antes de ponerte a sostener el de nadie, porque si no lo que das se te vuelve factura.",
-       "Sostienes a otros de forma natural, y ahí está también tu escondite."]
-  };
+  // Personalidad profunda = dia + mes + año reducido.
+  // Verificado contra el mapa de Alba: 01/12/1995 -> 1 + 12 + 6 = 19.
+  function personalidadProfunda(dia, mes, anio){
+    return a22(a22(dia) + a22(mes) + a22(String(anio).split("").reduce(function(a,d){ return a + (+d); }, 0)));
+  }
 
-  var DIAS = {
-    1:"iniciativa",2:"sensibilidad",3:"expresión",4:"constancia",5:"adaptación",
-    6:"responsabilidad",7:"análisis",8:"ambición",9:"generosidad",
-    11:"intuición",22:"visión"
-  };
-
-  var ANIOS = {
-    1:["Año 1 · siembra","Empieza. Lo que plantes este año marca los nueve siguientes. No es el año de recoger, es el de atreverte."],
-    2:["Año 2 · paciencia","Se cuece por debajo. Alianzas, acuerdos, esperar el tiempo justo. Forzar aquí sale caro."],
-    3:["Año 3 · expresión","Sal, cuéntalo, muéstrate. Es el año de que te vean y de disfrutarlo sin tanta culpa."],
-    4:["Año 4 · estructura","Toca currar los cimientos. Poco brillo y mucho orden. Lo que montes ahora es lo que te sostiene después."],
-    5:["Año 5 · cambio","Se mueve todo. Oportunidades, viajes, giros. Deja hueco: este año no se planifica, se navega."],
-    6:["Año 6 · los tuyos","Casa, familia, compromisos, cuidar y dejarte cuidar. Lo de dentro pide sitio."],
-    7:["Año 7 · hacia dentro","Año de parar, estudiar y revisar. Si te obligas a producir como siempre, te pasa factura."],
-    8:["Año 8 · cosecha","Dinero, poder, resultados. Lo sembrado se hace visible. Pide lo que vales."],
-    9:["Año 9 · cierre","Se acaba un ciclo entero. Suelta lo que ya no va, aunque duela. El año que viene vuelve a empezar."]
+  // TEXTOS PROVISIONALES, escritos por mí, no sacados de ningún libro.
+  // Alba los reescribirá con los suyos: [titulo, frase].
+  var ARQUETIPOS = {
+     1:["El impulso","Empiezas cosas. Donde otros ven un riesgo, tú ves el primer paso."],
+     2:["La escucha","Captas lo que no se dice. Tu fuerza es silenciosa y llega antes que la de nadie."],
+     3:["La expresión","Necesitas contarlo. Cuando te callas, se te nota en el cuerpo."],
+     4:["La estructura","Construyes despacio, y lo que construyes aguanta."],
+     5:["La libertad","No soportas lo que no se mueve. Te vas antes de que te encierren."],
+     6:["El vínculo","Eliges con el corazón y sostienes a los tuyos casi sin pensarlo."],
+     7:["La búsqueda","Necesitas entender. Observas la vida más de lo que la habitas."],
+     8:["El poder","Ves el valor de las cosas. Tu reto es que el poder sea un medio y no tu casa."],
+     9:["La entrega","Das antes de que te pidan. Ahí está tu don y también tu desgaste."],
+    10:["El giro","Tu vida va por ciclos. Lo que parece suerte casi siempre es tu momento."],
+    11:["La intuición","Sabes cosas que no puedes explicar, y llevas años pidiendo permiso para saberlas."],
+    12:["La pausa","Avanzas parando. Lo que otros llaman perder el tiempo a ti te ordena."],
+    13:["El corte","Se te da terminar. Sueltas lo que ya no va, aunque duela."],
+    14:["La medida","Tu don es el equilibrio: ni te desbordas ni te apagas."],
+    15:["El deseo","Vas con intensidad. Lo que te mueve es también lo que te puede atar."],
+    16:["La sacudida","Lo tuyo se rompe para recolocarse. Has reconstruido más de una vez."],
+    17:["La esperanza","Tienes una fe rara: la que aguanta cuando todavía no hay pruebas."],
+    18:["La niebla","Te manejas bien en lo que no está claro. Tu brújula es interna."],
+    19:["La luz","Brillas cuando te dejas ver, y tu claridad ordena a quien tienes cerca."],
+    20:["El despertar","Entiendes tarde pero entero. Lo tuyo son los darse cuenta grandes."],
+    21:["El mundo","Integras cosas que a otros les parecen incompatibles."],
+    22:["El salto","No encajas en el molde, y esa es la buena noticia."]
   };
 
   var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
@@ -374,7 +342,6 @@
 
   var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#C9B5B8";
 
-  // ---- dibujo de la carta en PNG ----------------------------------------
   function texto(cx, txt, x, y, ancho, alto){
     var palabras = txt.split(" "), linea = "", lineas = [];
     for(var i=0;i<palabras.length;i++){
@@ -398,25 +365,22 @@
     }
   }
 
-  function dibujar(datos){
+  function dibujar(d){
     var c = document.getElementById("lienzo"), cx = c.getContext("2d");
     var W = c.width, H = c.height, mitad = W/2;
 
     cx.fillStyle = TINTA; cx.fillRect(0,0,W,H);
-    var brillo = cx.createRadialGradient(W*0.74,H*0.16,0,W*0.74,H*0.16,W*0.92);
+    var brillo = cx.createRadialGradient(W*0.74,H*0.18,0,W*0.74,H*0.18,W*0.95);
     brillo.addColorStop(0,"rgba(172,56,87,.46)"); brillo.addColorStop(1,"rgba(172,56,87,0)");
     cx.fillStyle = brillo; cx.fillRect(0,0,W,H);
 
     cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 2;
     cx.strokeRect(44,44,W-88,H-88);
-
     cx.textAlign = "center";
 
-    // luna: el mismo trazado que el favicon, escalado (viewBox 64x64)
     cx.save();
     var esc = 1.35;
-    cx.translate(mitad - 32*esc, 150 - 32*esc);
-    cx.scale(esc, esc);
+    cx.translate(mitad - 32*esc, 168 - 32*esc); cx.scale(esc, esc);
     cx.strokeStyle = ROSA; cx.lineWidth = 1.5/esc;
     cx.stroke(new Path2D("M38.5 14a19 19 0 1 0 0 36 23 23 0 0 1 0-36z"));
     cx.fillStyle = ROSA;
@@ -425,48 +389,33 @@
     cx.restore();
 
     cx.fillStyle = ROSA; cx.font = '500 22px Inter, sans-serif';
-    espaciado(cx, "ALBA D. IRANZO", mitad, 232, 5);
+    espaciado(cx, "ALBA D. IRANZO", mitad, 252, 5);
 
-    cx.fillStyle = CREMA; cx.font = '72px "Instrument Serif", Georgia, serif';
-    cx.fillText("Tu carta de numerología", mitad, 318);
+    cx.fillStyle = CREMA; cx.font = '66px "Instrument Serif", Georgia, serif';
+    cx.fillText("Tu personalidad profunda", mitad, 338);
 
     cx.fillStyle = TENUE; cx.font = '300 26px Inter, sans-serif';
-    cx.fillText(datos.fecha, mitad, 366);
+    cx.fillText(d.fecha, mitad, 386);
 
-    // los tres numeros
-    var etiquetas = ["Camino de vida","Número del día","Año personal"];
-    var valores   = [datos.camino, datos.dia, datos.anio];
-    var pies      = ["el recorrido", "con qué lo recorres", "tu " + datos.anioActual];
-    for(var k=0;k<3;k++){
-      var x = W*(0.5 + (k-1)*0.295);
-      cx.fillStyle = ROSA; cx.font = '500 19px Inter, sans-serif';
-      espaciado(cx, etiquetas[k].toUpperCase(), x, 470, 3);
-      cx.fillStyle = CREMA; cx.font = '150px "Instrument Serif", Georgia, serif';
-      cx.fillText(String(valores[k]), x, 610);
-      cx.fillStyle = TENUE; cx.font = '300 22px Inter, sans-serif';
-      cx.fillText(pies[k], x, 654);
-    }
-
-    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 1.4;
-    cx.beginPath(); cx.moveTo(150,722); cx.lineTo(W-150,722); cx.stroke();
+    cx.fillStyle = CREMA; cx.font = '300px "Instrument Serif", Georgia, serif';
+    cx.fillText(String(d.numero), mitad, 700);
 
     cx.fillStyle = ROSA; cx.font = '500 20px Inter, sans-serif';
-    espaciado(cx, "TU PERSONALIDAD PROFUNDA", mitad, 790, 4);
+    espaciado(cx, "DE LOS 22 ARQUETIPOS", mitad, 752, 4);
 
-    cx.fillStyle = CREMA; cx.font = 'italic 54px "Instrument Serif", Georgia, serif';
-    var y = texto(cx, datos.titulo, mitad, 862, W-260, 62);
+    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(220,820); cx.lineTo(W-220,820); cx.stroke();
 
-    cx.fillStyle = "#E0CFCC"; cx.font = '300 31px Inter, sans-serif';
-    y = texto(cx, datos.resumen, mitad, y + 40, W-280, 46);
+    cx.fillStyle = CREMA; cx.font = 'italic 60px "Instrument Serif", Georgia, serif';
+    var y = texto(cx, d.titulo, mitad, 902, W-260, 68);
 
-    cx.fillStyle = TENUE; cx.font = '300 27px Inter, sans-serif';
-    texto(cx, datos.anioTitulo + ". " + datos.anioTexto, mitad, y + 52, W-280, 40);
+    cx.fillStyle = "#E0CFCC"; cx.font = '300 33px Inter, sans-serif';
+    texto(cx, d.frase, mitad, y + 48, W-280, 50);
 
     cx.fillStyle = ROSA; cx.font = '500 21px Inter, sans-serif';
     espaciado(cx, "ALBADEIRANZO.COM", mitad, H-92, 5);
   }
 
-  // ---- calculadora -------------------------------------------------------
   var urlPrevia = null;
   var form = document.getElementById("form-num");
   if(!form) return;
@@ -492,44 +441,29 @@
     if(isNaN(f) || f.getDate() !== dia || (f.getMonth() + 1) !== mes){
       return fallo("Esa fecha no existe. Revísala y vuelve a probar.");
     }
-    var hoy = new Date();
-    if(f > hoy){ return fallo("La fecha es futura. Pon el día en el que naciste."); }
+    if(f > new Date()){ return fallo("La fecha es futura. Pon el día en el que naciste."); }
     if(anio < 1900){ return fallo("Pon un año a partir de 1900."); }
 
-    var camino = reducir(reducir(dia,true) + reducir(mes,true) + reducir(anio,true), true);
-    var nDia   = reducir(dia, true);
-    if(nDia === 33) nDia = 6;              // el 33 no aparece como número del día
-    var anioAct = hoy.getFullYear();
-    var personal = reducir(reducir(dia,false) + reducir(mes,false) + reducir(anioAct,false), false);
+    var n = personalidadProfunda(dia, mes, anio);
+    var arq = ARQUETIPOS[n] || ["", ""];
 
-    var c = CAMINOS[camino], a = ANIOS[personal];
-
-    document.getElementById("n-camino").textContent = camino;
-    document.getElementById("n-dia").textContent    = nDia;
-    document.getElementById("n-anio").textContent   = personal;
-    document.getElementById("d-anio").textContent   = "Tu " + anioAct;
-
-    document.getElementById("t-lectura").textContent = "Camino de vida " + camino + " · " + c[0];
-    document.getElementById("p-lectura").textContent = c[1] + " Lo recorres desde el " + nDia + ": " + (DIAS[nDia] || "tu propio ritmo") + ".";
-    document.getElementById("t-anio").textContent = a[0];
-    document.getElementById("p-anio").textContent = a[1];
-
+    document.getElementById("n-pp").textContent = n;
+    document.getElementById("d-pp").textContent = arq[0];
+    document.getElementById("p-lectura").textContent = arq[1];
     salida.classList.add("vista");
 
     var datos = {
       fecha: dia + " de " + MESES[mes-1] + " de " + anio,
-      camino: camino, dia: nDia, anio: personal, anioActual: anioAct,
-      titulo: c[0], resumen: c[2],
-      anioTitulo: a[0], anioTexto: a[1]
+      numero: n, titulo: arq[0], frase: arq[1]
     };
 
     // Las fuentes tienen que estar cargadas antes de pintar el canvas,
     // si no el navegador dibuja con la de respaldo y queda otra cosa.
     var listas = document.fonts
       ? Promise.all([
-          document.fonts.load('400 150px "Instrument Serif"'),
-          document.fonts.load('italic 400 54px "Instrument Serif"'),
-          document.fonts.load('300 31px "Inter"'),
+          document.fonts.load('400 300px "Instrument Serif"'),
+          document.fonts.load('italic 400 60px "Instrument Serif"'),
+          document.fonts.load('300 33px "Inter"'),
           document.fonts.load('500 22px "Inter"')
         ]).catch(function(){ return null; })
       : Promise.resolve(null);
@@ -539,9 +473,7 @@
       var c2 = document.getElementById("lienzo");
       document.getElementById("previa").src = c2.toDataURL("image/png");
       var enlace = document.getElementById("bajar");
-      enlace.download = "carta-numerologia-camino-" + camino + ".png";
-      // Blob en vez de data URL: algunos navegadores de movil se atragantan
-      // descargando data URLs largas.
+      enlace.download = "personalidad-profunda-" + n + ".png";
       if(c2.toBlob){
         c2.toBlob(function(blob){
           if(urlPrevia) URL.revokeObjectURL(urlPrevia);
