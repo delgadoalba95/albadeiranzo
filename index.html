@@ -64,7 +64,7 @@
   .btn-claro:hover{background:#fff;color:var(--tinta)}
 
   /* hero */
-  .hero{position:relative;background:var(--tinta);color:var(--crema);overflow:hidden}
+  .hero{position:relative;z-index:3;background:var(--tinta);color:var(--crema)}
   .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 72% 18%,rgba(172,56,87,.42),transparent 62%)}
   .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 12% 92%,rgba(232,201,207,.14),transparent 70%)}
   .hero-in{position:relative;z-index:2;padding:clamp(40px,7vw,76px) 0 clamp(60px,10vw,104px);text-align:center}
@@ -76,19 +76,13 @@
   .firmita{margin-top:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#B6A0A3}
   /* Fotos sueltas en el hero. El overflow del hero las corta por el borde:
      esa es la gracia, que no quede todo recto. */
-  .deco{position:absolute;inset:0;z-index:1;pointer-events:none}
-  .deco>*{position:absolute;box-shadow:0 26px 60px -28px rgba(0,0,0,.8)}
-  .deco-foto{left:5%;bottom:-46px;width:216px;height:160px;object-fit:cover;border-radius:10px;border:1px solid rgba(232,201,207,.28);transform:rotate(-7deg)}
-  .deco-frase{right:5%;bottom:-40px;width:228px;margin:0;padding:24px 22px 64px;border-radius:10px;border:1px solid rgba(232,201,207,.3);transform:rotate(5deg);background:url(fotos/atardecer.jpg) center 45%/cover}
-  .deco-frase p{font-family:var(--serif);font-size:1.16rem;line-height:1.28;color:var(--crema);margin:0;text-shadow:0 2px 16px rgba(33,21,24,.85)}
-  .deco-frase em{color:#F6D7DC}
-  /* En movil no hay sitio para las dos: dejamos la foto-frase, centrada y
-     en el flujo, para no perder el aire de Pinterest. */
+  /* La foto asoma por debajo del hero y se superpone a la seccion siguiente,
+     entera: 250x166 es la proporcion del archivo, asi no se recorta nada. */
+  .deco{position:absolute;inset:0;z-index:4;pointer-events:none}
+  .deco-foto{position:absolute;left:6%;bottom:-62px;width:250px;height:166px;object-fit:cover;border-radius:10px;border:1px solid rgba(232,201,207,.28);transform:rotate(-7deg);box-shadow:0 26px 60px -26px rgba(33,21,24,.7)}
   @media(max-width:1060px){
-    .deco{position:static;z-index:2;display:flex;justify-content:center;padding:0 24px 10px}
-    .deco>*{position:static}
-    .deco-foto{display:none}
-    .deco-frase{width:min(270px,82%);transform:rotate(-3deg);padding:22px 20px 26px}
+    .deco{position:static;display:flex;justify-content:center;margin-bottom:-58px}
+    .deco-foto{position:static;width:min(230px,62%);height:auto;transform:rotate(-5deg)}
   }
 
   /* secciones */
@@ -219,9 +213,6 @@
 
   <div class="deco" aria-hidden="true">
     <img class="deco-foto" src="fotos/hibisco.jpg" alt="" width="800" height="531" loading="lazy">
-    <figure class="deco-frase">
-      <p>El sol no pide permiso<br>para brillar.<br><em>Tú tampoco deberías.</em></p>
-    </figure>
   </div>
 </header>
 
