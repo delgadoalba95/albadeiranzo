@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reserva tu llamada de 20 minutos — Alba D. Iranzo</title>
+<meta name="description" content="Reserva una llamada de 20 minutos con Alba D. Iranzo. Sin coste y sin presentación comercial.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#F7EDEA; --crema-2:#FBF6F3; --tinta:#211518; --tinta-suave:#5B4A4E;
+    --vino:#AC3857; --vino-hondo:#8A2A44; --rosa:#E8C9CF; --linea:#E3D2CD;
+    --sombra:rgba(33,21,24,.16);
+    --serif:"Instrument Serif",ui-serif,Georgia,serif;
+    --sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:880px;margin:0 auto;padding:0 22px}
+  header{padding:22px 0;border-bottom:1px solid var(--linea)}
+  .marca{font-family:var(--serif);font-size:1.25rem;text-decoration:none}
+  .marca i{font-style:italic;color:var(--vino)}
+  main{padding:clamp(34px,6vw,58px) 0 56px;text-align:center}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,6.5vw,3.1rem);line-height:1.12;margin:0 0 .5rem}
+  h1 em{color:var(--vino)}
+  .sub{color:var(--tinta-suave);max-width:34em;margin:0 auto 26px}
+  .datos{list-style:none;padding:0;margin:0 auto 26px;max-width:460px;text-align:left;border:1px solid var(--linea);border-radius:16px;background:#fff;overflow:hidden}
+  .datos li{display:flex;gap:14px;padding:13px 20px;font-size:.96rem}
+  .datos li+li{border-top:1px solid var(--linea)}
+  .datos b{min-width:6.6em;font-weight:500}
+  .datos span{color:var(--tinta-suave)}
+  /* Google abre siempre la semana actual; si esa semana esta llena solo
+     pone "No hay disponibilidad" y parece que la reserva no funciona. */
+  .aviso{max-width:38em;margin:0 auto 28px;padding:15px 20px;border-radius:14px;border:1px solid var(--linea);background:#EFE1DD;color:var(--tinta-suave);font-size:.93rem;text-align:left}
+  .aviso b{color:var(--tinta);font-weight:500}
+  /* El embed de Google se dibuja siempre en claro y con fondo transparente:
+     sobre una tarjeta oscura su texto negro no se lee. Blanco siempre. */
+  .cal{margin:0 auto;max-width:820px;border-radius:16px;overflow:hidden;border:1px solid var(--linea);background:#FFFFFF;box-shadow:0 20px 44px -34px var(--sombra)}
+  .cal iframe{width:100%;height:780px;border:0;display:block;background:#FFFFFF;color-scheme:light}
+  @media(max-width:600px){.cal iframe{height:700px}}
+  .alterna{margin:20px 0 0;font-size:.92rem;color:var(--tinta-suave)}
+  .alterna a{color:var(--vino);font-weight:500}
+  footer{background:var(--tinta);color:#B6A0A3;padding:30px 0;text-align:center;font-size:.84rem}
+  footer a{color:#D8C7C4;text-decoration:none}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><a class="marca" href="/">Alba <i>D. Iranzo</i></a></div></header>
+
+<main>
+  <div class="wrap">
+    <h1>Reserva tu llamada de <em>20 minutos</em></h1>
+    <p class="sub">Para ver tu caso y decidir, los dos, si tiene sentido trabajar juntos.</p>
+
+    <ul class="datos">
+      <li><b>Duración</b><span>20 minutos</span></li>
+      <li><b>Dónde</b><span>Por Google Meet. Te llega el enlace al confirmar</span></li>
+      <li><b>Coste</b><span>Ninguno, y sin presentación comercial</span></li>
+    </ul>
+
+    <p class="aviso"><b>Si el calendario te aparece vacío, no es un fallo.</b> Google lo abre siempre en la semana de hoy, y esos días ya están ocupados. Pulsa «Ir a la siguiente fecha disponible» o la flecha <b>›</b> y verás los primeros huecos libres.</p>
+
+    <div class="cal">
+      <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1YIdoHSNJNGxeUlkKm2RIUgkW3l8yNPJOgvdKY6VHxhcczhZNPQOg3DxRRJBq1KS-btvGMrSCY?gv=true" title="Reserva tu llamada de 20 minutos con Alba D. Iranzo" loading="lazy"></iframe>
+    </div>
+
+    <p class="alterna">¿No te carga el calendario? <a href="https://calendar.app.google/N86gYFwEMfVVyU666">Ábrelo en una pestaña nueva</a>.</p>
+  </div>
+</main>
+
+<footer><div class="wrap">Alba D. Iranzo · <a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a></div></footer>
+
+</body>
+</html>

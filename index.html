@@ -1,303 +1,551 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alba D. Iranzo — Autoconocimiento para quien emprende</title>
+<meta name="description" content="Acompañamiento 1 a 1 donde se cruzan la estrategia y las herramientas holísticas. Numerología, astrología, árbol transgeneracional, diseño humano y geniotipo.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<title>Alba D. Iranzo — Consultoría estratégica de crecimiento</title>
-<meta name="description" content="Consultoría estratégica de crecimiento para negocios online. Vengo de la banca de inversión: analizo tu empresa por sus números y decidimos dónde empujar antes de gastar un euro más.">
+<meta property="og:title" content="Alba D. Iranzo — Autoconocimiento para quien emprende">
+<meta property="og:description" content="Una bruja operando en mercados financieros. Acompañamiento 1 a 1 entre la estrategia y lo que no se mide.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+  /* Paleta sacada de las plantillas de sus reels: vino, tinta y crema.
+     La pagina va fija en claro, como las de reserva: ver el comentario
+     del calendario incrustado mas abajo. */
   :root{
-    --bg:#F7F4EE; --surface:#FFFFFF; --surface-2:#EFEAE0;
-    --ink:#141D2B; --ink-soft:#4A5668; --ink-faint:#8A94A4;
-    --accent:#1E6A54; --accent-strong:#15513F; --on-accent:#F7F4EE;
-    --rule:#DED6C7; --shadow:rgba(20,29,43,.10);
-    --ph-bg:#FFE9A8; --ph-ink:#5A4300;
+    --crema:#F7EDEA; --crema-2:#FBF6F3; --arena:#EFE3DD;
+    --tinta:#211518; --tinta-suave:#5B4A4E; --tenue:#8E7B7F;
+    --vino:#AC3857; --vino-hondo:#8A2A44; --rosa:#E8C9CF;
+    --linea:#E3D2CD;
+    --sombra:rgba(33,21,24,.13);
+    --serif:"Instrument Serif",ui-serif,Georgia,serif;
+    --sans:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
   }
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --bg:#0F1621; --surface:#16202E; --surface-2:#1C2838;
-      --ink:#ECE7DC; --ink-soft:#AEB8C8; --ink-faint:#78839A;
-      --accent:#5FC0A1; --accent-strong:#84D6BB; --on-accent:#0B1620;
-      --rule:#2A3648; --shadow:rgba(0,0,0,.4);
-      --ph-bg:#5A4300; --ph-ink:#FFE9A8;
-    }
-  }
-  :root[data-theme="dark"]{
-    --bg:#0F1621; --surface:#16202E; --surface-2:#1C2838;
-    --ink:#ECE7DC; --ink-soft:#AEB8C8; --ink-faint:#78839A;
-    --accent:#5FC0A1; --accent-strong:#84D6BB; --on-accent:#0B1620;
-    --rule:#2A3648; --shadow:rgba(0,0,0,.4);
-    --ph-bg:#5A4300; --ph-ink:#FFE9A8;
-  }
-
   *{box-sizing:border-box}
-  html,body{margin:0;background:var(--bg);color:var(--ink)}
-  body{font-family:"Public Sans",ui-sans-serif,system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:"Newsreader",ui-serif,Georgia,serif;margin:0;text-wrap:balance;letter-spacing:-.01em}
-  h1{font-size:clamp(2rem,5.2vw,3.25rem);line-height:1.1;font-weight:600}
-  h2{font-size:clamp(1.6rem,3.6vw,2.3rem);line-height:1.18;font-weight:600}
-  h3{font-size:1.15rem;font-weight:600}
-  p{margin:0 0 1rem}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:17px;font-weight:300;line-height:1.72;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 24px}
+  .estrecho{max-width:660px;margin-left:auto;margin-right:auto}
+
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0}
+  h1{font-size:clamp(2.6rem,7.4vw,4.5rem);letter-spacing:-.015em}
+  h2{font-size:clamp(2rem,5.2vw,3.1rem)}
+  h3{font-size:1.35rem}
+  em{font-style:italic}
+  p{margin:0 0 1.15em}
   a{color:inherit}
-  img{max-width:100%;display:block}
+  .cejilla{font-family:var(--sans);font-size:.73rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--vino);margin:0 0 20px}
+  .acento{color:var(--vino);font-style:italic}
 
-  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0 0 .9rem}
-  .lead{font-size:1.15rem;color:var(--ink-soft)}
-  section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--rule)}
+  /* navegacion */
+  nav{position:sticky;top:0;z-index:40;background:var(--crema);border-bottom:1px solid var(--linea)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}
+  .marca{font-family:var(--serif);font-size:1.3rem;text-decoration:none;letter-spacing:.01em}
+  .marca i{font-style:italic;color:var(--vino)}
+  .nav-links{display:flex;align-items:center;gap:26px;font-size:.88rem}
+  .nav-links a{text-decoration:none;color:var(--tinta-suave)}
+  .nav-links a:hover{color:var(--vino)}
+  /* .nav-links a gana por especificidad a .btn: sin esto el texto del boton
+     del menu sale vino sobre vino y no se lee. Ya paso una vez. */
+  .nav-links a.btn{color:var(--crema)}
+  .nav-links a.btn:hover{color:var(--crema);background:var(--vino-hondo)}
+  @media(max-width:720px){.nav-links a:not(.btn){display:none}}
 
+  .btn{display:inline-block;background:var(--vino);color:var(--crema);text-decoration:none;font-family:var(--sans);font-size:.93rem;font-weight:500;letter-spacing:.01em;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;transition:background .18s}
+  .btn:hover{background:var(--vino-hondo);color:var(--crema)}
+  .btn-lg{font-size:1.02rem;padding:17px 36px}
+  .btn-claro{background:var(--crema);color:var(--tinta)}
+  .btn-claro:hover{background:#fff;color:var(--tinta)}
 
-  header.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;max-width:1040px;margin:0 auto}
-  .brand{font-family:"Newsreader",serif;font-size:1.12rem;font-weight:600;text-decoration:none}
-  .brand span{color:var(--accent)}
-  .nav-links{display:flex;gap:22px;align-items:center}
-  .nav-links a{text-decoration:none;font-size:.93rem;color:var(--ink-soft)}
-  .nav-links a:hover{color:var(--ink)}
-  .nav-links a.btn{color:var(--on-accent)}
-  .nav-links a.btn:hover{color:var(--on-accent);background:var(--accent-strong)}
-  @media(max-width:760px){.nav-links a:not(.btn){display:none}}
+  /* hero */
+  .hero{position:relative;background:var(--tinta);color:var(--crema);overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 72% 18%,rgba(172,56,87,.42),transparent 62%)}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 45% at 12% 92%,rgba(232,201,207,.14),transparent 70%)}
+  .hero-in{position:relative;z-index:2;padding:clamp(40px,7vw,76px) 0 clamp(60px,10vw,104px);text-align:center}
+  .hero .cejilla{color:var(--rosa)}
+  .hero h1{max-width:16ch;margin:0 auto}
+  .hero .bajada{max-width:46ch;margin:28px auto 36px;color:#E3D3D0;font-size:clamp(1.02rem,2.4vw,1.16rem)}
+  .luna{display:block;width:46px;height:46px;margin:0 auto 22px;opacity:.9}
+  .firmita{margin-top:30px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#B6A0A3}
 
-  .btn{display:inline-block;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600;font-size:.95rem;padding:11px 20px;border-radius:999px;border:0;cursor:pointer;transition:background .15s}
-  .btn:hover{background:var(--accent-strong)}
-  .btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
-  .btn-ghost:hover{background:var(--surface-2)}
+  /* secciones */
+  section{padding:clamp(66px,10vw,112px) 0}
+  .sep{border:0;border-top:1px solid var(--linea);margin:0}
 
-  .viz{margin:0;border:1px solid var(--rule);border-radius:14px;background:var(--surface-2);padding:18px;box-shadow:0 18px 40px -30px var(--shadow)}
-  .viz svg{width:100%;height:auto;display:block}
-  .viz-l{font-family:"Public Sans",sans-serif;font-size:16px;font-weight:600;fill:var(--ink)}
-  .viz-cap{font-family:"Public Sans",sans-serif;font-size:12.5px;font-weight:600;fill:var(--ink-faint);letter-spacing:.09em;text-transform:uppercase}
-  .paso-n{font-family:"Newsreader",serif;font-size:.95rem;font-weight:600;color:var(--accent);letter-spacing:.08em;display:block;margin-bottom:.3rem}
-  .final{margin-top:34px;padding:28px 30px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 12px 12px 0}
-  .final p{color:var(--ink-soft);margin:0 0 .7rem;max-width:44em}
-  .final .final-k{color:var(--ink);font-family:"Newsreader",serif;font-size:1.3rem;font-weight:600;margin:0}
-  .hero.solo{grid-template-columns:1fr}
-  .hero.solo p.lead{max-width:30em}
-  .about.solo{grid-template-columns:1fr}
-  .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:clamp(52px,8vw,96px) 0;border-top:0}
-  @media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px}}
-  .hero p.lead{max-width:34em}
-  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-  .promesa{margin:30px 0 0;padding:18px 22px;border-left:3px solid var(--accent);background:var(--surface-2);border-radius:0 10px 10px 0;font-size:1.02rem;color:var(--ink-soft);max-width:34em}
-  .promesa strong{color:var(--ink);font-weight:600}
+  .cita{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.3;text-align:center;max-width:22ch;margin:0 auto}
+  .cita span{color:var(--vino);font-style:italic}
 
-  .shot{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--surface-2);border:1px solid var(--rule);box-shadow:0 18px 40px -28px var(--shadow)}
-  .shot img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
-  .shot.wide{aspect-ratio:16/10}
-  .shot.wide img{object-position:center 30%}
+  .historia-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+  @media(max-width:860px){.historia-grid{grid-template-columns:1fr;gap:34px}.retrato{max-width:300px}}
+  .retrato{position:relative;border-radius:200px 200px 16px 16px;overflow:hidden;border:1px solid var(--linea);background:var(--arena)}
+  .retrato img{display:block;width:100%;height:auto;filter:sepia(.22) saturate(.88) contrast(1.02)}
+  /* velo vino para que el retrato entre en la paleta sin retocar la foto */
+  .retrato::after{content:"";position:absolute;inset:0;background:linear-gradient(170deg,rgba(172,56,87,.16),rgba(33,21,24,.1));mix-blend-mode:multiply;pointer-events:none}
+  .historia p{font-size:1.06rem;color:var(--tinta-suave)}
+  .historia p:first-of-type{font-size:1.2rem;color:var(--tinta)}
 
-  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
-  @media(max-width:860px){.grid-3{grid-template-columns:1fr}}
-  .card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:26px;box-shadow:0 14px 30px -26px var(--shadow)}
-  .card h3{margin-bottom:.5rem}
-  .card p{color:var(--ink-soft);font-size:.97rem;margin:0}
-  .card ul{color:var(--ink-soft);font-size:.97rem;margin:.7rem 0 0;padding-left:1.1rem}
-  .card li{margin-bottom:.35rem}
+  /* herramientas */
+  .herr{background:var(--crema-2)}
+  /* doce herramientas en filas de tres: cada fila es una familia */
+  .rejilla{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:38px 0 0}
+  @media(max-width:820px){.rejilla{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:540px){.rejilla{grid-template-columns:1fr}}
+  .pildora{background:var(--crema);border:1px solid var(--linea);border-radius:14px;padding:18px 20px}
+  .pildora b{display:block;font-family:var(--serif);font-size:1.18rem;font-weight:400;margin-bottom:2px}
+  .pildora span{font-size:.88rem;color:var(--tenue);line-height:1.5;display:block}
+  .nota{margin:28px 0 0;font-size:.95rem;color:var(--tinta-suave);border-left:2px solid var(--vino);padding-left:18px}
 
-  .about{display:grid;grid-template-columns:minmax(160px,210px) 1fr;gap:56px;align-items:center}
-  .retrato-wrap{position:relative}
-  .retrato-wrap::before{content:"";position:absolute;top:18px;left:-18px;right:18px;bottom:-18px;border-radius:16px;background:color-mix(in srgb,var(--accent) 13%,var(--surface-2));border:1px solid var(--rule)}
-  .retrato-wrap .shot{position:relative;z-index:1}
-  @media(max-width:860px){.about{grid-template-columns:1fr;gap:40px}.retrato-wrap{max-width:200px}}
-  .about p{color:var(--ink-soft)}
-  .creds{list-style:none;margin:26px 0 0;padding:0}
-  .creds li{padding-left:1.5rem;position:relative;margin-bottom:.6rem;color:var(--ink-soft);font-size:.97rem}
-  .creds li::before{content:"—";position:absolute;left:0;color:var(--accent);font-weight:700}
+  /* numerologia */
+  .numero{background:var(--tinta);color:var(--crema)}
+  .numero h2{color:var(--crema)}
+  .numero .cejilla{color:var(--rosa)}
+  .numero .intro{color:#D8C7C4;max-width:52ch}
+  .calc{margin:36px 0 0;background:rgba(247,237,234,.05);border:1px solid rgba(232,201,207,.22);border-radius:20px;padding:clamp(22px,4vw,34px)}
+  .campo{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .campo label{display:block;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rosa);margin-bottom:9px}
+  .campo input{font-family:var(--sans);font-size:1.02rem;padding:13px 16px;border-radius:10px;border:1px solid rgba(232,201,207,.3);background:rgba(247,237,234,.07);color:var(--crema);color-scheme:dark;min-width:210px}
+  .campo input:focus{outline:2px solid var(--vino);outline-offset:1px}
+  .aviso-calc{margin:16px 0 0;font-size:.82rem;color:#A98F93}
+  .salida{margin:30px 0 0;display:none}
+  .salida.vista{display:block}
+  .cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:16px}
+  .cifra{background:rgba(247,237,234,.06);border:1px solid rgba(232,201,207,.2);border-radius:16px;padding:22px;text-align:center}
+  .cifra .et{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa)}
+  .cifra .n{font-family:var(--serif);font-size:3.6rem;line-height:1.05;margin:6px 0 4px;color:var(--crema)}
+  .cifra .d{font-size:.92rem;color:#C9B5B8;line-height:1.5}
+  .lectura{margin:22px 0 0;padding:22px 24px;border-radius:16px;background:rgba(172,56,87,.17);border:1px solid rgba(232,201,207,.2)}
+  .lectura h3{font-size:1.3rem;color:var(--crema);margin-bottom:8px}
+  .lectura p{color:#E0CFCC;margin:0}
+  .et-prof{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 6px}
+  .descarga{margin:26px 0 0;text-align:center}
+  .descarga canvas{display:none}
+  .descarga .previa-tit{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 14px}
+  .descarga img{display:block;width:100%;max-width:300px;margin:0 auto 18px;border-radius:14px;border:1px solid rgba(232,201,207,.22)}
+  .error-calc{margin:16px 0 0;color:#F3B9C5;font-size:.92rem;display:none}
+  .error-calc.vista{display:block}
 
-  .steps{margin-top:36px;display:grid;gap:2px;background:var(--rule);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
-  .step{background:var(--bg);padding:24px 26px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start}
-  .step-n{font-family:"Newsreader",serif;font-size:1.5rem;color:var(--accent);line-height:1}
-  .step p{margin:.35rem 0 0;color:var(--ink-soft);font-size:.97rem}
+  /* llamada */
+  .llamada{text-align:center}
+  .pasos{list-style:none;padding:0;margin:40px auto 40px;max-width:560px;text-align:left;counter-reset:p}
+  .pasos li{counter-increment:p;position:relative;padding:0 0 22px 52px}
+  .pasos li::before{content:counter(p);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;border:1px solid var(--vino);color:var(--vino);font-family:var(--serif);font-size:1.05rem;display:grid;place-items:center}
+  .pasos b{font-weight:500}
+  .pasos span{display:block;color:var(--tinta-suave);font-size:.97rem}
 
-  .fit{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
-  @media(max-width:860px){.fit{grid-template-columns:1fr}}
-  .fit ul{list-style:none;margin:.8rem 0 0;padding:0;color:var(--ink-soft);font-size:.97rem}
-  .fit li{padding-left:1.7rem;position:relative;margin-bottom:.55rem}
-  .fit li::before{position:absolute;left:0;top:0;font-weight:700}
-  .yes li::before{content:"→";color:var(--accent)}
-  .no li::before{content:"×";color:var(--ink-faint)}
-
-  .cta{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:clamp(28px,5vw,52px);text-align:center;box-shadow:0 20px 44px -34px var(--shadow)}
-  .cta p{max-width:32em;margin-left:auto;margin-right:auto;color:var(--ink-soft)}
-  .cta .hero-cta{justify-content:center}
-
-  footer{padding:40px 0 56px;border-top:1px solid var(--rule);color:var(--ink-faint);font-size:.88rem}
-  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--ink-faint)}
+  footer{background:var(--tinta);color:#B6A0A3;padding:46px 0;font-size:.85rem}
+  .pie{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+  footer a{color:#D8C7C4;text-decoration:none}
+  footer a:hover{color:var(--crema)}
 </style>
 </head>
 <body>
 
+<nav>
+  <div class="wrap nav-in">
+    <a class="marca" href="/">Alba <i>D. Iranzo</i></a>
+    <div class="nav-links">
+      <a href="#historia">Mi historia</a>
+      <a href="#herramientas">Herramientas</a>
+      <a href="#numerologia">Tu numerología</a>
+      <a class="btn" href="#llamada">Reservar llamada</a>
+    </div>
+  </div>
+</nav>
 
-<header class="nav">
-  <div class="nav-in">
-    <a class="brand" href="#">Alba <span>D. Iranzo</span></a>
-    <nav class="nav-links">
-      <a href="#metodo">El método</a>
-      <a href="#sobre-mi">Sobre mí</a>
-      <a href="#proceso">Proceso</a>
-      <a href="llamada.html" class="btn">Agendar llamada</a>
-    </nav>
+<header class="hero">
+  <div class="wrap hero-in">
+    <svg class="luna" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M40 8a24 24 0 1 0 0 48 29 29 0 0 1 0-48z" stroke="#E8C9CF" stroke-width="1.2"/>
+      <circle cx="15" cy="15" r="1.4" fill="#E8C9CF"/>
+      <circle cx="54" cy="46" r="1" fill="#E8C9CF"/>
+      <circle cx="9" cy="40" r=".8" fill="#E8C9CF"/>
+    </svg>
+    <p class="cejilla">Alba D. Iranzo</p>
+    <h1>Una bruja operando en <em>mercados financieros</em></h1>
+    <p class="bajada">Consultora estratégica a la que le flipa meter herramientas holísticas en su camino profesional. Te acompaño a entender por qué haces lo que haces.</p>
+    <a class="btn btn-lg btn-claro" href="#llamada">Reservar una llamada de 20 minutos</a>
+    <p class="firmita">Sin coste · Sin presentación comercial</p>
   </div>
 </header>
 
-<main>
-  <div class="wrap">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">Consultoría estratégica de crecimiento</p>
-        <h1>Existe una fórmula precisa detrás de las marcas online que escalan. Es la que decide si creces o te quedas donde estás.</h1>
-        <p class="lead">Vengo de la banca de inversión y llevo más de quince años analizando empresas. Miro la tuya igual que miraría una compañía cotizada: márgenes, coste de adquisición y retorno por cada euro invertido. Y después decidimos juntas dónde empujar.</p>
-        <div class="hero-cta">
-          <a href="llamada.html" class="btn">Agendar llamada de 30 minutos</a>
-          <a href="#metodo" class="btn btn-ghost">Ver el método</a>
-        </div>
-        <p class="promesa">Ayudo a negocios online que ya facturan a escalar con criterio financiero: <strong>«Negocios Escalados en 3 pasos»</strong>.</p>
-      </div>
-      <figure class="viz" aria-label="Del primer clic a la venta recurrente, en tres pasos">
-        <svg viewBox="0 0 420 340" role="img">
-          <text x="210" y="34" class="viz-cap" text-anchor="middle">Tu cliente ideal</text>
-
-          <path d="M34 62 L386 62 L350 132 L70 132 Z"   fill="var(--accent)" fill-opacity=".14" stroke="var(--accent)" stroke-opacity=".55"/>
-          <path d="M76 144 L344 144 L308 214 L112 214 Z" fill="var(--accent)" fill-opacity=".24" stroke="var(--accent)" stroke-opacity=".55"/>
-          <path d="M118 226 L302 226 L266 294 L154 294 Z" fill="var(--accent)" fill-opacity=".36" stroke="var(--accent)" stroke-opacity=".55"/>
-
-          <text x="210" y="103" class="viz-l" text-anchor="middle">01 · Atención</text>
-          <text x="210" y="185" class="viz-l" text-anchor="middle">02 · Conversión</text>
-          <text x="210" y="266" class="viz-l" text-anchor="middle">03 · Posventa</text>
-
-          <path d="M210 300 L210 316" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
-          <path d="M204 310 L210 317 L216 310" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="210" y="336" class="viz-cap" text-anchor="middle">Ventas que se repiten</text>
-        </svg>
-      </figure>
-    </section>
+<section id="historia">
+  <div class="wrap historia-grid">
+   <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
+   <div class="historia">
+    <p class="cejilla">Mi historia</p>
+    <h2>Lo he probado todo en una búsqueda de <em class="acento">respuestas</em></h2>
+    <p style="margin-top:28px">Constelaciones familiares, biodescodificación, numerología, astrología, árbol transgeneracional. No por moda: por entender por qué hago lo que hago y cuál es mi misión en esta vida.</p>
+    <p>Cada herramienta me daba algo desde lo que construir. Hasta que me di cuenta de que no tenía que elegir solo una, que podía quedarme con todas y con lo que me aportaba cada una, para complementar mi trabajo y mi vida de una forma distinta.</p>
+    <p>Vengo de la banca de inversión y de la consultoría estratégica. Llevo más de quince años leyendo empresas por sus números. Y resulta que las mismas preguntas que le hago a un balance —qué sostiene esto, de dónde viene, hacia dónde empuja— son las que funcionan con una persona.</p>
+    <p>Porque si emprendes, déjame decirte que el autoconocimiento no es opcional: estás destinada, por no decir obligada, a hacerlo. Cuanto más te autoconoces, más entiendes el camino que estás construyendo, el porqué de las decisiones que tomas y cómo integrarlo para llevar una vida con propósito.</p>
+   </div>
   </div>
+</section>
 
+<hr class="sep">
 
-  <section id="quehago">
-    <div class="wrap">
-      <p class="eyebrow">Qué hago</p>
-      <h2>No soy una agencia de marketing</h2>
-      <p class="lead" style="max-width:36em">Soy la socia de crecimiento que se sienta contigo a decidir <strong>dónde</strong> hay que empujar antes de que gastes un euro más en empujar.</p>
-      <p class="lead" style="max-width:36em">Eso es estrategia: no se trata de hacer más cosas, sino de saber cuáles son las tres que de verdad mueven el resultado y en qué orden. Porque crecer a base de subir el presupuesto de anuncios no es escalar, es pagar más por lo mismo.</p>
+<section>
+  <div class="wrap">
+    <p class="cita">No hay que elegir <span>solo una</span>. Me quedo con lo que me da cada una.</p>
+  </div>
+</section>
+
+<section class="herr" id="herramientas">
+  <div class="wrap">
+    <p class="cejilla" style="text-align:center">Con qué trabajo</p>
+    <h2 class="estrecho" style="text-align:center">Lo que he estudiado y lo que sigo <em class="acento">estudiando</em></h2>
+    <div class="rejilla">
+      <div class="pildora"><b>Administración de empresas</b><span>La carrera entera. Leer una empresa por dentro antes de opinar sobre ella.</span></div>
+      <div class="pildora"><b>Análisis fundamental y técnico</b><span>Mirar un negocio por sus números y un mercado por su gráfico.</span></div>
+      <div class="pildora"><b>Estrategia de crecimiento y ventas</b><span>He aconsejado a startups y empresas sobre qué decidir y cuál era su siguiente paso.</span></div>
+      <div class="pildora"><b>Psicología</b><span>La base desde la que miro todo lo demás.</span></div>
+      <div class="pildora"><b>Coaching</b><span>Para que la conversación acabe en movimiento, no en teoría.</span></div>
+      <div class="pildora"><b>Geniotipo</b><span>Tus capacidades creativas innatas y por dónde va tu vocación.</span></div>
+      <div class="pildora"><b>Astrología</b><span>Un mapa energético y profundo de quién eres y de lo que has venido a hacer.</span></div>
+      <div class="pildora"><b>Numerología</b><span>Cómo eres en las distintas áreas de tu vida y qué bloqueos psicológicos arrastras. Abajo puedes sacar la tuya.</span></div>
+      <div class="pildora"><b>Árbol transgeneracional</b><span>Con las fechas de tus familiares, entender las creencias que heredaste y que hoy te limitan.</span></div>
+      <div class="pildora"><b>Diseño humano</b><span>Cómo está diseñada tu energía para tomar decisiones.</span></div>
+      <div class="pildora"><b>Constelaciones familiares</b><span>Introducción: ver el sistema familiar entero, no solo tu trozo.</span></div>
+      <div class="pildora"><b>Biodescodificación</b><span>Introducción: escuchar qué te está contando el cuerpo cuando habla.</span></div>
     </div>
-  </section>
+    <p class="nota estrecho" style="margin-left:auto;margin-right:auto">Te lo cuento tal cual es: de algunas tengo certificación y estudios, otras las he estudiado por mi cuenta y algunas siguen en camino de profundizar. Lo que sí tengo es años de usarlas, conmigo la primera, y más de 100 personas acompañadas.</p>
+  </div>
+</section>
 
-  <section id="metodo">
-    <div class="wrap">
-      <p class="eyebrow">El método</p>
-      <h2>Los 3 pasos</h2>
-      <p class="lead" style="max-width:34em">No lo he inventado yo. Es un método probado, y mi trabajo es aplicarlo a tu negocio con criterio financiero.</p>
-      <div class="grid-3">
-        <div class="card">
-          <span class="paso-n">01</span>
-          <h3>Atención</h3>
-          <p>Captar la atención de tu cliente ideal, de forma orgánica o con tráfico pagado, y dirigirla a un embudo de venta con una oferta de contenido de alto valor.</p>
-        </div>
-        <div class="card">
-          <span class="paso-n">02</span>
-          <h3>Conversión</h3>
-          <p>Crear un sistema que convierta esa atención en ventas, apoyándonos en ofertas de adquisición que ya han demostrado funcionar.</p>
-        </div>
-        <div class="card">
-          <span class="paso-n">03</span>
-          <h3>Posventa</h3>
-          <p>Desarrollar un proceso posventa que extienda el valor de cada cliente a lo largo del tiempo, con automatizaciones como el email marketing.</p>
-        </div>
-      </div>
-      <div class="final">
-        <p>Cuando este sistema está montado tienes un proceso de captación que funciona siempre, aunque cambien las tendencias del mercado. Sabes exactamente cuánto puedes gastar para traer un cliente nuevo y cuánto vale ese cliente para tu negocio a lo largo del tiempo.</p>
-        <p class="final-k">Y cuando tienes eso, tienes un negocio escalable.</p>
-      </div>
-    </div>
-  </section>
+<section class="numero" id="numerologia">
+  <div class="wrap">
+    <p class="cejilla">Pruébalo tú</p>
+    <h2>Saca tu carta de <em class="acento">numerología</em></h2>
+    <p class="intro" style="margin-top:18px">Solo con tu fecha de nacimiento. Tres números: el camino que viniste a recorrer, la herramienta con la que lo recorres y el momento en el que estás ahora mismo.</p>
 
-  <section id="sobre-mi">
-    <div class="wrap about">
-      <div class="retrato-wrap">
-        <div class="shot">
-          <img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" onerror="this.closest('.retrato-wrap').remove();document.querySelector('.about').classList.add('solo')">
+    <div class="calc">
+      <form class="campo" id="form-num" novalidate>
+        <div>
+          <label for="fnac">Tu fecha de nacimiento</label>
+          <input type="date" id="fnac" name="fnac" min="1900-01-01" required>
         </div>
-      </div>
-      <div>
-        <p class="eyebrow">Sobre mí</p>
-        <h2>Quién soy</h2>
-        <p>Me llamo Alba D. Iranzo. Vengo de la banca de inversión y de la consultoría estratégica. Llevo más de quince años analizando empresas, entendiendo negocios por sus números y ayudando a marcas a crecer su presencia online. Mi padre me enseñó a leer un balance a los catorce años.</p>
-        <p>Hace casi 4 años dejé la banca para emprender. Varios proyectos, 3 países y 4 ciudades después, he estado en los dos lados: el del análisis y el de llevar mi propia marca. Por eso sé lo que cuesta hacer crecer un negocio cuando además tienes que estar metida en todo lo que pasa cada día.</p>
-        <p>Y aprendí algo que ahora es mi forma de trabajar: casi ningún negocio se estanca por falta de ideas. Se estanca porque nadie está mirando los números correctos.</p>
-        <ul class="creds">
-          <li>Ex banca de inversión</li>
-          <li>Consultoría estratégica</li>
-          <li>Más de 15 años analizando empresas</li>
-          <li>Seis proyectos propios, en 3 países</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+        <button class="btn" type="submit">Calcular</button>
+      </form>
+      <p class="aviso-calc">Se calcula aquí mismo, en tu navegador. No se envía ni se guarda en ningún sitio.</p>
+      <p class="error-calc" id="error-num"></p>
 
-  <section id="proceso">
-    <div class="wrap">
-      <p class="eyebrow">Proceso</p>
-      <h2>Cómo lo hacemos juntos</h2>
-      <div class="steps">
-        <div class="step"><div class="step-n">1</div><div><h3>Te enseño cómo trabajo</h3><p>Antes de que me dediques un minuto de tu tiempo, ves por dentro mi forma de mirar un negocio: qué analizo, en qué orden y por qué. Sin hablar todavía de trabajar juntos.</p></div></div>
-        <div class="step"><div class="step-n">2</div><div><h3>Llamada estratégica</h3><p>Treinta minutos para entender si nuestras formas de trabajar encajan. Me cuentas dónde estás, te digo qué veo, y si no soy la persona adecuada te lo digo en esa misma llamada.</p></div></div>
-        <div class="step"><div class="step-n">3</div><div><h3>Definimos la oferta y empezamos</h3><p>Construimos una oferta de contenido de alto valor dentro de tu sector y nos ponemos a trabajar mano a mano en el crecimiento de tu negocio.</p></div></div>
-      </div>
-    </div>
-  </section>
+      <div class="salida" id="salida">
+        <div class="cifras">
+          <div class="cifra"><div class="et">Camino de vida</div><div class="n" id="n-camino">—</div><div class="d">El recorrido de fondo</div></div>
+          <div class="cifra"><div class="et">Número del día</div><div class="n" id="n-dia">—</div><div class="d">Con qué lo recorres</div></div>
+          <div class="cifra"><div class="et">Año personal</div><div class="n" id="n-anio">—</div><div class="d" id="d-anio">Dónde estás ahora</div></div>
+        </div>
+        <div class="lectura">
+          <h3 id="t-lectura"></h3>
+          <p class="et-prof">Tu personalidad profunda</p>
+          <p id="p-lectura"></p>
+        </div>
+        <div class="lectura" style="background:rgba(247,237,234,.05)">
+          <h3 id="t-anio"></h3>
+          <p id="p-anio"></p>
+        </div>
 
-  <section id="encaje">
-    <div class="wrap">
-      <p class="eyebrow">Encaje</p>
-      <h2>Para quién sí y para quién no</h2>
-      <div class="fit">
-        <div class="card yes">
-          <h3>Encajamos si…</h3>
-          <ul>
-            <li>Tu negocio ya factura y quieres escalar con orden, no empezar de cero.</li>
-            <li>Quieres a alguien dentro del equipo, no una agencia que te manda un PDF al mes.</li>
-            <li>Estás dispuesta a tomar decisiones mirando los números, aunque no sean los que esperabas.</li>
-          </ul>
+        <div class="descarga">
+          <canvas id="lienzo" width="1080" height="1350"></canvas>
+          <p class="previa-tit">Tu carta, lista para guardar</p>
+          <img id="previa" alt="Previsualización de tu carta de numerología">
+          <a class="btn" id="bajar" download="carta-numerologia.png">Descargar mi carta en PNG</a>
         </div>
-        <div class="card no">
-          <h3>No encajamos si…</h3>
-          <ul>
-            <li>Todavía no tienes producto validado ni ventas.</li>
-            <li>Buscas a alguien que solo gestione campañas de anuncios.</li>
-            <li>No quieres enseñar tus márgenes reales.</li>
-          </ul>
-        </div>
+
+        <p class="aviso-calc" style="margin-top:20px">Esto es una puerta de entrada, no un diagnóstico ni una predicción. Los números abren preguntas; las respuestas las pones tú. Si quieres mirarlo despacio y cruzado con el resto, para eso está la llamada.</p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contacto">
-    <div class="wrap">
-      <div class="cta">
-        <p class="eyebrow">Contacto</p>
-        <h2>¿Hablamos 30 minutos?</h2>
-        <p>Sin compromiso y sin presentación comercial. Me cuentas dónde estás, miramos tus números y te digo con honestidad si puedo llevar tu negocio al siguiente nivel o no.</p>
-        <div class="hero-cta">
-          <a href="llamada.html" class="btn">Agendar mi llamada</a>
-          <a href="mailto:alba@albadeiranzo.com" class="btn btn-ghost">alba@albadeiranzo.com</a>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+<section class="llamada" id="llamada">
+  <div class="wrap estrecho">
+    <p class="cejilla">El siguiente paso</p>
+    <h2>Una llamada de <em class="acento">20 minutos</em></h2>
+    <p style="color:var(--tinta-suave);margin-top:18px">Para ver tu caso y decidir, los dos, si tiene sentido trabajar juntas. Sin coste y sin presentación comercial: si veo que no soy lo que necesitas, te lo digo y te oriento hacia dónde mirar.</p>
+
+    <ol class="pasos">
+      <li><b>Me cuentas dónde estás</b><span>Qué te ha traído hasta aquí y qué llevas tiempo dando vueltas.</span></li>
+      <li><b>Te digo qué miraría yo</b><span>Con qué herramienta empezaría en tu caso y por qué esa y no otra.</span></li>
+      <li><b>Decides tú</b><span>Si quieres seguir, te explico cómo. Si no, te llevas la conversación igual.</span></li>
+    </ol>
+
+    <a class="btn btn-lg" href="/reservar/">Reservar mi llamada de 20 minutos</a>
+  </div>
+</section>
 
 <footer>
-  <div class="wrap foot-in">
-    <span>© 2026 Alba D. Iranzo</span>
-    <span><a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad</a> · <a href="https://ciudadanofinanciero.com">Ciudadano Financiero</a></span>
+  <div class="wrap pie">
+    <span>© <span id="anio-pie">2026</span> Alba D. Iranzo</span>
+    <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="mailto:alba@albadeiranzo.com">alba@albadeiranzo.com</a></span>
   </div>
 </footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // Reducción pitagórica: se suma dígito a dígito hasta quedar en 1-9,
+  // pero 11, 22 y 33 son números maestros y se paran ahí.
+  function reducir(n, conMaestros){
+    while(n > 9 && !(conMaestros && (n === 11 || n === 22 || n === 33))){
+      n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
+    }
+    return n;
+  }
+
+  // titulo · personalidad profunda · resumen de una linea (el que va en el PNG)
+  var CAMINOS = {
+    1:["La que abre camino",
+       "Por dentro eres alguien que no sabe obedecer un camino que no ha elegido. Tienes una voluntad fuerte y una impaciencia que te empuja antes de tenerlo todo claro, y eso te ha hecho empezar cosas que todavía no existían. Debajo suele haber miedo a depender de alguien: por eso te cuesta pedir ayuda más que trabajar el doble.",
+       "Voluntad fuerte, impaciencia creadora y un miedo de fondo a depender de nadie."],
+    2:["La que une",
+       "Lees las habitaciones antes de entrar. Captas el estado de ánimo ajeno tan rápido que a veces lo confundes con el tuyo, y de ahí viene tu mayor don y tu mayor desgaste. Tu herida profunda es el rechazo: tiendes a ceder para que no se rompa el vínculo, y acabas desapareciendo dentro de los demás.",
+       "Sensibilidad finísima y la tentación de ceder para no romper el vínculo."],
+    3:["La voz",
+       "La expresión no es un extra en tu vida, es el canal. Cuando te callas se te nota en el cuerpo. Por fuera eres luz y ligereza; por dentro hay más intensidad de la que enseñas, y a veces usas el humor y la palabra para no tener que bajar al fondo del asunto.",
+       "Necesitas expresarte para estar bien, y a veces la palabra te sirve de escudo."],
+    4:["Los cimientos",
+       "Construyes despacio y lo que construyes aguanta. Debajo de tu método hay una necesidad de seguridad que viene de muy atrás, probablemente de casa. Te sientes responsable de sostener cosas que nadie te pidió sostener, y confundes la estructura con la rigidez cuando tienes miedo.",
+       "Necesidad honda de seguridad, que te hace fuerte y también rígida."],
+    5:["El movimiento",
+       "Libertad, cambio, varias vidas en una. Te apagas en lo que no se mueve. Tu intensidad es real, pero muchas veces el movimiento te sirve también para no quedarte quieta con lo que duele. Tu trabajo es terminar las cosas sin sentir que te encierran.",
+       "Vives del cambio, y a veces te mueves para no tener que parar."],
+    6:["El cuidado",
+       "Sostienes a otros casi sin pensarlo: familia, equipo, comunidad. Aprendiste pronto que cuidar era la manera de tener un sitio, y de ahí viene tanto tu generosidad como tu dificultad para recibir. Cargas con lo que no te toca y luego te enfadas en silencio.",
+       "Cuidas por instinto, y te cuesta recibir y soltar lo que no te toca."],
+    7:["La buscadora",
+       "Necesitas entender. Analizas, lees, te retiras a pensar, y tienes una intuición que no siempre te permites llamar así. Tu patrón es poner distancia: observar la vida en lugar de meterte dentro, porque desde la cabeza duele menos. Lo que sabes todavía no te lo has bajado al cuerpo.",
+       "Entiendes mucho y te metes poco: piensas la vida más que la habitas."],
+    8:["El poder material",
+       "Se te da ver el valor de las cosas: dinero, negocio, autoridad. Tienes una ambición que has aprendido a disimular porque alguna vez te la hicieron sentir fea. Tu nudo está en el poder: o lo coges del todo o lo rechazas del todo, y el punto medio es justo tu trabajo.",
+       "Ambición real y una relación de todo o nada con el poder y el dinero."],
+    9:["El cierre",
+       "Vienes con mucho recorrido detrás y se te nota: entiendes a la gente rápido y perdonas antes de tiempo. Tu tema es soltar. Te quedas en sitios y en vínculos que ya cerraron, y a veces te colocas en el papel de salvadora para no mirar lo tuyo.",
+       "Entiendes a todo el mundo y te cuesta soltar lo que ya terminó."],
+    11:["Maestro 11 · la intuición",
+       "Un 2 subido de voltaje. Percibes lo que otros no registran y llevas toda la vida dudando de si eso es real o te lo inventas. Esa duda es tu herida: te enseñaron a bajar la antena. Es incómodo de llevar hasta que lo aceptas y dejas de pedir permiso para saber lo que sabes.",
+       "Percibes más de lo que admites, y llevas años pidiendo permiso para saberlo."],
+    22:["Maestro 22 · la constructora",
+       "Un 4 con planos grandes. Ves posible lo que a otros les parece imposible y a la vez te paraliza el tamaño de lo que ves. Entre la visión y el ladrillo hay una distancia que te da vértigo, y por eso a veces te quedas en lo pequeño estando hecha para lo grande.",
+       "Ves a lo grande y te frena el tamaño de lo que ves."],
+    33:["Maestro 33 · la maestra",
+       "Un 6 llevado al extremo: cuidar enseñando. Tienes una capacidad real de sostener a otros, y el riesgo de usarla para no mirarte. Pide haber hecho tu propio trabajo antes de ponerte a sostener el de nadie, porque si no lo que das se te vuelve factura.",
+       "Sostienes a otros de forma natural, y ahí está también tu escondite."]
+  };
+
+  var DIAS = {
+    1:"iniciativa",2:"sensibilidad",3:"expresión",4:"constancia",5:"adaptación",
+    6:"responsabilidad",7:"análisis",8:"ambición",9:"generosidad",
+    11:"intuición",22:"visión"
+  };
+
+  var ANIOS = {
+    1:["Año 1 · siembra","Empieza. Lo que plantes este año marca los nueve siguientes. No es el año de recoger, es el de atreverte."],
+    2:["Año 2 · paciencia","Se cuece por debajo. Alianzas, acuerdos, esperar el tiempo justo. Forzar aquí sale caro."],
+    3:["Año 3 · expresión","Sal, cuéntalo, muéstrate. Es el año de que te vean y de disfrutarlo sin tanta culpa."],
+    4:["Año 4 · estructura","Toca currar los cimientos. Poco brillo y mucho orden. Lo que montes ahora es lo que te sostiene después."],
+    5:["Año 5 · cambio","Se mueve todo. Oportunidades, viajes, giros. Deja hueco: este año no se planifica, se navega."],
+    6:["Año 6 · los tuyos","Casa, familia, compromisos, cuidar y dejarte cuidar. Lo de dentro pide sitio."],
+    7:["Año 7 · hacia dentro","Año de parar, estudiar y revisar. Si te obligas a producir como siempre, te pasa factura."],
+    8:["Año 8 · cosecha","Dinero, poder, resultados. Lo sembrado se hace visible. Pide lo que vales."],
+    9:["Año 9 · cierre","Se acaba un ciclo entero. Suelta lo que ya no va, aunque duela. El año que viene vuelve a empezar."]
+  };
+
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
+               "agosto","septiembre","octubre","noviembre","diciembre"];
+
+  var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#C9B5B8";
+
+  // ---- dibujo de la carta en PNG ----------------------------------------
+  function texto(cx, txt, x, y, ancho, alto){
+    var palabras = txt.split(" "), linea = "", lineas = [];
+    for(var i=0;i<palabras.length;i++){
+      var prueba = linea ? linea + " " + palabras[i] : palabras[i];
+      if(cx.measureText(prueba).width > ancho && linea){ lineas.push(linea); linea = palabras[i]; }
+      else { linea = prueba; }
+    }
+    if(linea) lineas.push(linea);
+    for(var j=0;j<lineas.length;j++) cx.fillText(lineas[j], x, y + j*alto);
+    return y + lineas.length*alto;
+  }
+
+  function espaciado(cx, txt, x, y, sep){
+    var total = 0, i;
+    for(i=0;i<txt.length;i++) total += cx.measureText(txt[i]).width + sep;
+    total -= sep;
+    var px = x - total/2;
+    for(i=0;i<txt.length;i++){
+      cx.fillText(txt[i], px + cx.measureText(txt[i]).width/2, y);
+      px += cx.measureText(txt[i]).width + sep;
+    }
+  }
+
+  function dibujar(datos){
+    var c = document.getElementById("lienzo"), cx = c.getContext("2d");
+    var W = c.width, H = c.height, mitad = W/2;
+
+    cx.fillStyle = TINTA; cx.fillRect(0,0,W,H);
+    var brillo = cx.createRadialGradient(W*0.74,H*0.16,0,W*0.74,H*0.16,W*0.92);
+    brillo.addColorStop(0,"rgba(172,56,87,.46)"); brillo.addColorStop(1,"rgba(172,56,87,0)");
+    cx.fillStyle = brillo; cx.fillRect(0,0,W,H);
+
+    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 2;
+    cx.strokeRect(44,44,W-88,H-88);
+
+    cx.textAlign = "center";
+
+    // luna: el mismo trazado que el favicon, escalado (viewBox 64x64)
+    cx.save();
+    var esc = 1.35;
+    cx.translate(mitad - 32*esc, 150 - 32*esc);
+    cx.scale(esc, esc);
+    cx.strokeStyle = ROSA; cx.lineWidth = 1.5/esc;
+    cx.stroke(new Path2D("M38.5 14a19 19 0 1 0 0 36 23 23 0 0 1 0-36z"));
+    cx.fillStyle = ROSA;
+    cx.beginPath(); cx.arc(20,22,1.8,0,7); cx.fill();
+    cx.beginPath(); cx.arc(16,42,1.2,0,7); cx.fill();
+    cx.restore();
+
+    cx.fillStyle = ROSA; cx.font = '500 22px Inter, sans-serif';
+    espaciado(cx, "ALBA D. IRANZO", mitad, 232, 5);
+
+    cx.fillStyle = CREMA; cx.font = '72px "Instrument Serif", Georgia, serif';
+    cx.fillText("Tu carta de numerología", mitad, 318);
+
+    cx.fillStyle = TENUE; cx.font = '300 26px Inter, sans-serif';
+    cx.fillText(datos.fecha, mitad, 366);
+
+    // los tres numeros
+    var etiquetas = ["Camino de vida","Número del día","Año personal"];
+    var valores   = [datos.camino, datos.dia, datos.anio];
+    var pies      = ["el recorrido", "con qué lo recorres", "tu " + datos.anioActual];
+    for(var k=0;k<3;k++){
+      var x = W*(0.5 + (k-1)*0.295);
+      cx.fillStyle = ROSA; cx.font = '500 19px Inter, sans-serif';
+      espaciado(cx, etiquetas[k].toUpperCase(), x, 470, 3);
+      cx.fillStyle = CREMA; cx.font = '150px "Instrument Serif", Georgia, serif';
+      cx.fillText(String(valores[k]), x, 610);
+      cx.fillStyle = TENUE; cx.font = '300 22px Inter, sans-serif';
+      cx.fillText(pies[k], x, 654);
+    }
+
+    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(150,722); cx.lineTo(W-150,722); cx.stroke();
+
+    cx.fillStyle = ROSA; cx.font = '500 20px Inter, sans-serif';
+    espaciado(cx, "TU PERSONALIDAD PROFUNDA", mitad, 790, 4);
+
+    cx.fillStyle = CREMA; cx.font = 'italic 54px "Instrument Serif", Georgia, serif';
+    var y = texto(cx, datos.titulo, mitad, 862, W-260, 62);
+
+    cx.fillStyle = "#E0CFCC"; cx.font = '300 31px Inter, sans-serif';
+    y = texto(cx, datos.resumen, mitad, y + 40, W-280, 46);
+
+    cx.fillStyle = TENUE; cx.font = '300 27px Inter, sans-serif';
+    texto(cx, datos.anioTitulo + ". " + datos.anioTexto, mitad, y + 52, W-280, 40);
+
+    cx.fillStyle = ROSA; cx.font = '500 21px Inter, sans-serif';
+    espaciado(cx, "ALBADEIRANZO.COM", mitad, H-92, 5);
+  }
+
+  // ---- calculadora -------------------------------------------------------
+  var urlPrevia = null;
+  var form = document.getElementById("form-num");
+  if(!form) return;
+  var campo  = document.getElementById("fnac");
+  var salida = document.getElementById("salida");
+  var error  = document.getElementById("error-num");
+
+  function fallo(msg){
+    error.textContent = msg;
+    error.classList.add("vista");
+    salida.classList.remove("vista");
+  }
+
+  form.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    error.classList.remove("vista");
+
+    var partes = (campo.value || "").split("-");
+    if(partes.length !== 3){ return fallo("Pon tu fecha de nacimiento para poder calcularla."); }
+
+    var anio = +partes[0], mes = +partes[1], dia = +partes[2];
+    var f = new Date(campo.value + "T12:00:00");
+    if(isNaN(f) || f.getDate() !== dia || (f.getMonth() + 1) !== mes){
+      return fallo("Esa fecha no existe. Revísala y vuelve a probar.");
+    }
+    var hoy = new Date();
+    if(f > hoy){ return fallo("La fecha es futura. Pon el día en el que naciste."); }
+    if(anio < 1900){ return fallo("Pon un año a partir de 1900."); }
+
+    var camino = reducir(reducir(dia,true) + reducir(mes,true) + reducir(anio,true), true);
+    var nDia   = reducir(dia, true);
+    if(nDia === 33) nDia = 6;              // el 33 no aparece como número del día
+    var anioAct = hoy.getFullYear();
+    var personal = reducir(reducir(dia,false) + reducir(mes,false) + reducir(anioAct,false), false);
+
+    var c = CAMINOS[camino], a = ANIOS[personal];
+
+    document.getElementById("n-camino").textContent = camino;
+    document.getElementById("n-dia").textContent    = nDia;
+    document.getElementById("n-anio").textContent   = personal;
+    document.getElementById("d-anio").textContent   = "Tu " + anioAct;
+
+    document.getElementById("t-lectura").textContent = "Camino de vida " + camino + " · " + c[0];
+    document.getElementById("p-lectura").textContent = c[1] + " Lo recorres desde el " + nDia + ": " + (DIAS[nDia] || "tu propio ritmo") + ".";
+    document.getElementById("t-anio").textContent = a[0];
+    document.getElementById("p-anio").textContent = a[1];
+
+    salida.classList.add("vista");
+
+    var datos = {
+      fecha: dia + " de " + MESES[mes-1] + " de " + anio,
+      camino: camino, dia: nDia, anio: personal, anioActual: anioAct,
+      titulo: c[0], resumen: c[2],
+      anioTitulo: a[0], anioTexto: a[1]
+    };
+
+    // Las fuentes tienen que estar cargadas antes de pintar el canvas,
+    // si no el navegador dibuja con la de respaldo y queda otra cosa.
+    var listas = document.fonts
+      ? Promise.all([
+          document.fonts.load('400 150px "Instrument Serif"'),
+          document.fonts.load('italic 400 54px "Instrument Serif"'),
+          document.fonts.load('300 31px "Inter"'),
+          document.fonts.load('500 22px "Inter"')
+        ]).catch(function(){ return null; })
+      : Promise.resolve(null);
+
+    listas.then(function(){
+      dibujar(datos);
+      var c2 = document.getElementById("lienzo");
+      document.getElementById("previa").src = c2.toDataURL("image/png");
+      var enlace = document.getElementById("bajar");
+      enlace.download = "carta-numerologia-camino-" + camino + ".png";
+      // Blob en vez de data URL: algunos navegadores de movil se atragantan
+      // descargando data URLs largas.
+      if(c2.toBlob){
+        c2.toBlob(function(blob){
+          if(urlPrevia) URL.revokeObjectURL(urlPrevia);
+          urlPrevia = URL.createObjectURL(blob);
+          enlace.href = urlPrevia;
+        }, "image/png");
+      } else {
+        enlace.href = c2.toDataURL("image/png");
+      }
+      salida.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
+  });
+
+  document.getElementById("anio-pie").textContent = new Date().getFullYear();
+})();
+</script>
 
 </body>
 </html>
