@@ -134,6 +134,10 @@
   .lectura{margin:22px 0 0;padding:22px 24px;border-radius:16px;background:rgba(172,56,87,.17);border:1px solid rgba(232,201,207,.2)}
   .lectura h3{font-size:1.3rem;color:var(--crema);margin-bottom:8px}
   .lectura p{color:#E0CFCC;margin:0}
+  .descarga{margin:30px 0 0;text-align:center}
+  .descarga canvas{display:none}
+  .descarga .previa-tit{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 14px}
+  .descarga img{display:block;width:100%;max-width:420px;margin:0 auto 18px;border-radius:14px;border:1px solid rgba(232,201,207,.22)}
   .et-prof{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 6px}
   .error-calc{margin:16px 0 0;color:#F3B9C5;font-size:.92rem;display:none}
   .error-calc.vista{display:block}
@@ -258,6 +262,13 @@
           <p id="p-lectura"></p>
         </div>
 
+        <div class="descarga">
+          <canvas id="lienzo" width="1220" height="1480"></canvas>
+          <p class="previa-tit">Tu mapa de los 22 arquetipos</p>
+          <img id="previa" alt="Tu mapa de los 22 arquetipos">
+          <a class="btn" id="bajar" download="mapa-de-los-arquetipos.png">Descargar mi mapa completo</a>
+        </div>
+
 
       </div>
     </div>
@@ -303,21 +314,51 @@
 (function(){
   "use strict";
 
-  // Sistema de los 22 arquetipos: los valores se quedan como están si son
-  // 22 o menos; si se pasan, se reducen sumando sus cifras.
-  function a22(n){
+  // --- Sistema de los 22 arquetipos ------------------------------------
+  // Los numeros especiales no se reducen: se escriben "26/8". Pero para
+  // seguir calculando se usa siempre el numero de la base (el reducido).
+  var ESPECIALES = [26, 30, 33];
+
+  function base(n){                       // valor de la base: reduce siempre
     while(n > 22) n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
     return n;
   }
+  function nodo(n){                       // lo que se escribe en el circulo
+    while(n > 22 && ESPECIALES.indexOf(n) === -1){
+      n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
+    }
+    return n === 0 ? 22 : n;              // un 0 es un 22: el arcano sin numero
+  }
+  function muestra(n){ return ESPECIALES.indexOf(n) !== -1 ? n + "/" + base(n) : String(n); }
+  function b(n){ return base(nodo(n)); }
 
-  // Personalidad profunda = dia + mes + año reducido.
-  // Verificado contra el mapa de Alba: 01/12/1995 -> 1 + 12 + 6 = 19.
-  function personalidadProfunda(dia, mes, anio){
-    return a22(a22(dia) + a22(mes) + a22(String(anio).split("").reduce(function(a,d){ return a + (+d); }, 0)));
+  function calcular(D, M, Y){
+    var dia  = nodo(D), mes = nodo(M);
+    var anio = nodo(String(Y).split("").reduce(function(a,d){ return a + (+d); }, 0));
+    var d = b(dia), m = b(mes), a = b(anio);
+
+    var pp = nodo(d + m + a), P = b(pp);
+    var cis = nodo(d + m), ces = nodo(m + a), ne = nodo(d + a);
+    var cid = nodo(Math.abs(d - m)), ced = nodo(Math.abs(m - a)), nd = nodo(Math.abs(d - a));
+    var pes = nodo(b(cis) + b(ces)), ped = nodo(Math.abs(b(cid) - b(ced)));
+
+    // Resistencia: el mayor menos el segundo, y ese resultado menos el tercero
+    var orden = [d, m, a].sort(function(x, y){ return y - x; });
+    var res = nodo(Math.abs((orden[0] - orden[1]) - orden[2]));
+
+    return {
+      dia:dia, mes:mes, anio:anio, res:res, pp:pp,
+      cis:cis, ces:ces, ne:ne, cid:cid, ced:ced, nd:nd, pes:pes, ped:ped,
+      emergencia: nodo(b(res) + b(pes)),
+      armonia:    nodo(P + b(pes)),
+      ultimo:     nodo(Math.abs(b(res) - b(ped))),
+      huida:      nodo(Math.abs(P - b(ped))),
+      busqEsp:    nodo(m + P),
+      busqEmo:    nodo(P + b(ne))
+    };
   }
 
-  // TEXTOS PROVISIONALES, escritos por mí, no sacados de ningún libro.
-  // Alba los reescribirá con los suyos: [titulo, frase].
+  // TEXTOS PROVISIONALES, escritos por mi. Alba los sustituira por los suyos.
   var ARQUETIPOS = {
      1:["El impulso","Empiezas cosas. Donde otros ven un riesgo, tú ves el primer paso."],
      2:["La escucha","Captas lo que no se dice. Tu fuerza es silenciosa y llega antes que la de nadie."],
@@ -342,7 +383,114 @@
     21:["El mundo","Integras cosas que a otros les parecen incompatibles."],
     22:["El salto","No encajas en el molde, y esa es la buena noticia."]
   };
+  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
+               "agosto","septiembre","octubre","noviembre","diciembre"];
+  var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#9C8488";
 
+  // --- Dibujo del mapa --------------------------------------------------
+  // Misma reja que el mapa original: cinco columnas y ocho filas.
+  var XL=170, X1=390, XC=600, X2=810, XR=1020, XF=1108;
+  var Y_ISO=300, Y_TOP=392, Y_R1=512, Y_NE=610, Y_MID=742, Y_ND=874, Y_R2=972, Y_BOT=1092;
+  var RADIO=40;
+
+  function rotulo(cx, txt, x, y){
+    var palabras = txt.split(" "), linea="", lineas=[];
+    for(var i=0;i<palabras.length;i++){
+      var prueba = linea ? linea + " " + palabras[i] : palabras[i];
+      if(cx.measureText(prueba).width > 150 && linea){ lineas.push(linea); linea = palabras[i]; }
+      else linea = prueba;
+    }
+    if(linea) lineas.push(linea);
+    for(var j=0;j<lineas.length;j++) cx.fillText(lineas[j], x, y + j*20);
+  }
+
+  function circulo(cx, x, y, valor, etiqueta){
+    cx.beginPath(); cx.arc(x, y, RADIO, 0, 7);
+    cx.fillStyle = CREMA; cx.fill();
+    cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
+    var txt = muestra(valor);
+    cx.fillStyle = TINTA;
+    cx.font = (txt.length > 3 ? '26px' : '34px') + ' "Instrument Serif", Georgia, serif';
+    cx.fillText(txt, x, y + (txt.length > 3 ? 9 : 12));
+    cx.fillStyle = TENUE; cx.font = '500 15px Inter, sans-serif';
+    rotulo(cx, etiqueta, x, y + RADIO + 26);
+  }
+
+  function triangulo(cx, x, y, valor, etiqueta, abajo){
+    var h = 46, w = 44, s = abajo ? 1 : -1;
+    cx.beginPath();
+    cx.moveTo(x - w, y - s*h/2); cx.lineTo(x + w, y - s*h/2); cx.lineTo(x, y + s*h/2);
+    cx.closePath();
+    cx.fillStyle = CREMA; cx.fill();
+    cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
+    cx.fillStyle = TINTA; cx.font = '30px "Instrument Serif", Georgia, serif';
+    cx.fillText(muestra(valor), x, y + (abajo ? -2 : 6));
+    cx.fillStyle = TENUE; cx.font = '500 15px Inter, sans-serif';
+    rotulo(cx, etiqueta, x, y + 46);
+  }
+
+  function linea(cx, x1, y1, x2, y2){
+    cx.beginPath(); cx.moveTo(x1,y1); cx.lineTo(x2,y2);
+    cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
+  }
+
+  function dibujarMapa(m, fecha){
+    var c = document.getElementById("lienzo"), cx = c.getContext("2d");
+    var W = c.width, H = c.height;
+    cx.fillStyle = CREMA; cx.fillRect(0,0,W,H);
+    cx.textAlign = "center";
+
+    cx.fillStyle = TINTA; cx.font = '56px "Instrument Serif", Georgia, serif';
+    cx.fillText("Mapa de los Arquetipos", W/2, 120);
+    cx.fillStyle = VINO; cx.font = '400 24px Inter, sans-serif';
+    cx.fillText("Fecha de nacimiento: " + fecha, W/2, 170);
+
+    // las lineas van primero, para que los circulos las tapen
+    linea(cx, XL, Y_TOP, XR, Y_TOP);            // fila de arriba
+    linea(cx, XL, Y_BOT, XR, Y_BOT);            // fila de abajo
+    linea(cx, XL, Y_TOP, XL, Y_BOT);            // vertical izquierda
+    linea(cx, XR, Y_TOP, XR, Y_BOT);            // vertical derecha
+    linea(cx, XC, Y_TOP, X1, Y_R1);             // P.E.S. a C.I.S.
+    linea(cx, XC, Y_TOP, X2, Y_R1);             // P.E.S. a C.E.S.
+    linea(cx, X1, Y_R1, X1, Y_R2);              // columna izquierda del rombo
+    linea(cx, X2, Y_R1, X2, Y_R2);              // columna derecha
+    linea(cx, XC, Y_BOT, X1, Y_R2);             // P.E.D. a C.I.D.
+    linea(cx, XC, Y_BOT, X2, Y_R2);             // P.E.D. a C.E.D.
+    linea(cx, X1, Y_MID, XC, Y_NE);             // rombo
+    linea(cx, XC, Y_NE, X2, Y_MID);
+    linea(cx, X1, Y_MID, XC, Y_ND);
+    linea(cx, XC, Y_ND, X2, Y_MID);
+    linea(cx, XL, Y_MID, XR, Y_MID);            // fila del medio
+    linea(cx, XC, Y_NE, XF, Y_R1 - 20);         // diagonal a la Busqueda Emocional
+
+    circulo(cx, XL, Y_TOP, m.emergencia, "Emergencia");
+    circulo(cx, XC, Y_TOP, m.pes,        "P.E.S.");
+    circulo(cx, XR, Y_TOP, m.armonia,    "Armonía");
+    circulo(cx, XC - 120, Y_ISO, m.busqEsp, "Búsqueda Espiritual");
+    circulo(cx, X1, Y_R1, m.cis, "C.I.S.");
+    circulo(cx, X2, Y_R1, m.ces, "C.E.S.");
+    circulo(cx, XF, Y_R1 - 20, m.busqEmo, "Búsqueda Emocional");
+    circulo(cx, XC, Y_NE, m.ne, "Nudo Emocional");
+    triangulo(cx, XL, Y_MID, m.res, "Resistencia", false);
+    circulo(cx, X1, Y_MID, m.dia,  "Día");
+    circulo(cx, XC, Y_MID, m.mes,  "Mes");
+    circulo(cx, X2, Y_MID, m.anio, "Año");
+    triangulo(cx, XR, Y_MID, m.pp, "Personalidad Profunda", true);
+    circulo(cx, XC, Y_ND, m.nd, "Nudo de Dolor");
+    circulo(cx, X1, Y_R2, m.cid, "C.I.D.");
+    circulo(cx, X2, Y_R2, m.ced, "C.E.D.");
+    circulo(cx, XL, Y_BOT, m.ultimo, "Último Recurso");
+    circulo(cx, XC, Y_BOT, m.ped,    "P.E.D.");
+    circulo(cx, XR, Y_BOT, m.huida,  "Huida");
+
+    cx.strokeStyle = "rgba(33,21,24,.18)"; cx.lineWidth = 1.4;
+    cx.beginPath(); cx.moveTo(180, H-130); cx.lineTo(W-180, H-130); cx.stroke();
+    cx.fillStyle = VINO; cx.font = '500 20px Inter, sans-serif';
+    cx.fillText("ALBA D. IRANZO · ALBADEIRANZO.COM", W/2, H-86);
+  }
+
+  // --- Calculadora ------------------------------------------------------
+  var urlPrevia = null;
   var form = document.getElementById("form-num");
   if(!form) return;
   var campo  = document.getElementById("fnac");
@@ -370,15 +518,44 @@
     if(f > new Date()){ return fallo("La fecha es futura. Pon el día en el que naciste."); }
     if(anio < 1900){ return fallo("Pon un año a partir de 1900."); }
 
-    var n = personalidadProfunda(dia, mes, anio);
-    var arq = ARQUETIPOS[n] || ["", ""];
+    var m = calcular(dia, mes, anio);
+    var arq = ARQUETIPOS[base(m.pp)] || ["", ""];
 
-    document.getElementById("n-pp").textContent = n;
+    document.getElementById("n-pp").textContent = muestra(m.pp);
     document.getElementById("d-pp").textContent = arq[0];
     document.getElementById("p-lectura").textContent = arq[1];
     salida.classList.add("vista");
 
-    salida.scrollIntoView({behavior:"smooth", block:"nearest"});
+    var fecha = dia + " de " + MESES[mes-1] + " de " + anio;
+
+    // Las fuentes tienen que estar cargadas antes de pintar el canvas,
+    // si no el navegador dibuja con la de respaldo y queda otra cosa.
+    var listas = document.fonts
+      ? Promise.all([
+          document.fonts.load('400 56px "Instrument Serif"'),
+          document.fonts.load('400 34px "Instrument Serif"'),
+          document.fonts.load('500 15px "Inter"'),
+          document.fonts.load('400 24px "Inter"')
+        ]).catch(function(){ return null; })
+      : Promise.resolve(null);
+
+    listas.then(function(){
+      dibujarMapa(m, fecha);
+      var c2 = document.getElementById("lienzo");
+      document.getElementById("previa").src = c2.toDataURL("image/png");
+      var enlace = document.getElementById("bajar");
+      enlace.download = "mapa-de-los-arquetipos-" + dia + "-" + mes + "-" + anio + ".png";
+      if(c2.toBlob){
+        c2.toBlob(function(blob){
+          if(urlPrevia) URL.revokeObjectURL(urlPrevia);
+          urlPrevia = URL.createObjectURL(blob);
+          enlace.href = urlPrevia;
+        }, "image/png");
+      } else {
+        enlace.href = c2.toDataURL("image/png");
+      }
+      salida.scrollIntoView({behavior:"smooth", block:"nearest"});
+    });
   });
 
   document.getElementById("anio-pie").textContent = new Date().getFullYear();
