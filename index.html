@@ -44,7 +44,7 @@
 
   /* navegacion */
   nav{position:sticky;top:0;z-index:40;background:var(--crema);border-bottom:1px solid var(--linea)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 24px}
   .marca{font-family:var(--serif);font-size:1.3rem;text-decoration:none;letter-spacing:.01em}
   .marca i{font-style:italic;color:var(--vino)}
   .nav-links{display:flex;align-items:center;gap:26px;font-size:.88rem}
@@ -55,6 +55,7 @@
   .nav-links a.btn{color:var(--crema)}
   .nav-links a.btn:hover{color:var(--crema);background:var(--vino-hondo)}
   @media(max-width:720px){.nav-links a:not(.btn){display:none}}
+  @media(max-width:420px){.marca{font-size:1.1rem}.nav-links .btn{font-size:.85rem;padding:10px 16px}}
 
   .btn{display:inline-block;background:var(--vino);color:var(--crema);text-decoration:none;font-family:var(--sans);font-size:.93rem;font-weight:500;letter-spacing:.01em;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;transition:background .18s}
   .btn:hover{background:var(--vino-hondo);color:var(--crema)}
@@ -81,7 +82,7 @@
      Siempre con un velo encima para que el texto mantenga contraste. */
   .banda{position:relative;background:var(--arena) center/cover no-repeat;isolation:isolate}
   .banda::before{content:"";position:absolute;inset:0;z-index:-1}
-  .banda-cita{background-image:url(fotos/orilla.jpg);background-position:center 46%}
+  .banda-cita{background-image:url(fotos/libertad.jpg);background-position:center 38%}
   .banda-cita::before{background:linear-gradient(180deg,rgba(33,21,24,.52),rgba(33,21,24,.64))}
   .banda-cita .cita{position:relative;color:var(--crema);text-shadow:0 2px 24px rgba(33,21,24,.5)}
   .banda-cita .cita span{color:var(--rosa)}
@@ -92,8 +93,15 @@
   .cita{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2.25rem);line-height:1.32;text-align:center;max-width:26ch;margin:0 auto}
   .cita span{color:var(--vino);font-style:italic}
 
-  .historia-grid{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+  .historia-grid{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:clamp(32px,5vw,60px);align-items:start}
   @media(max-width:860px){.historia-grid{grid-template-columns:1fr;gap:34px}.retrato{max-width:300px}}
+  .col-foto{display:grid;gap:22px}
+  /* tarjeta pequena con foto y frase, para que la columna no se quede coja */
+  .tarjeta-frase{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--linea);background:var(--surface)}
+  .tarjeta-frase img{display:block;width:100%;height:190px;object-fit:cover;filter:saturate(.92)}
+  .tarjeta-frase figcaption{font-family:var(--serif);font-size:1.02rem;line-height:1.35;color:var(--tinta);padding:16px 18px 18px}
+  @media(max-width:860px){.col-foto{grid-template-columns:1fr 1fr;align-items:start}.tarjeta-frase img{height:150px}}
+  @media(max-width:560px){.col-foto{grid-template-columns:1fr}.tarjeta-frase{max-width:300px}}
   .retrato{position:relative;border-radius:200px 200px 16px 16px;overflow:hidden;border:1px solid var(--linea);background:var(--arena)}
   .retrato img{display:block;width:100%;height:auto;filter:sepia(.22) saturate(.88) contrast(1.02)}
   /* velo vino para que el retrato entre en la paleta sin retocar la foto */
@@ -125,8 +133,11 @@
   .aviso-calc{margin:16px 0 0;font-size:.82rem;color:#A98F93}
   .salida{margin:30px 0 0;display:none}
   .salida.vista{display:block}
-  .cifra-sola{max-width:300px;margin:0 auto}
-  .cifra-sola .n{font-size:5rem}
+  .resultado{display:grid;grid-template-columns:220px 1fr;gap:26px;align-items:center;margin:28px 0 0;text-align:left}
+  .resultado .cifra{margin:0}
+  .resultado .n{font-size:4.2rem}
+  .resultado p{margin:0;color:#E0CFCC;font-size:1.08rem;line-height:1.65}
+  @media(max-width:620px){.resultado{grid-template-columns:1fr;gap:18px;text-align:center}.resultado p{text-align:center}}
   .cifra{background:rgba(247,237,234,.06);border:1px solid rgba(232,201,207,.2);border-radius:16px;padding:22px;text-align:center}
   .cifra .et{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa)}
   .cifra .n{font-family:var(--serif);font-size:3.6rem;line-height:1.05;margin:6px 0 4px;color:var(--crema)}
@@ -193,7 +204,13 @@
 
 <section id="historia">
   <div class="wrap historia-grid">
-   <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
+   <div class="col-foto">
+     <div class="retrato"><img src="fotos/alba-hero.jpg" alt="Alba D. Iranzo" width="568" height="710" loading="lazy"></div>
+     <figure class="tarjeta-frase">
+       <img src="fotos/ramo.jpg" alt="" width="675" height="900" loading="lazy">
+       <figcaption>Lo que a ti te sale natural, a otro le cuesta la vida. Empieza por ahí.</figcaption>
+     </figure>
+   </div>
    <div class="historia">
     <p class="cejilla">Mi historia</p>
     <h2>Lo he probado todo en una búsqueda de <em class="acento">respuestas</em></h2>
@@ -249,16 +266,15 @@
         </div>
         <button class="btn" type="submit">Calcular</button>
       </form>
-      <p class="aviso-calc">Se calcula aquí mismo, en tu navegador. No se envía ni se guarda en ningún sitio.</p>
       <p class="error-calc" id="error-num"></p>
 
       <div class="salida" id="salida">
-        <div class="cifra cifra-sola">
-          <div class="et">Personalidad profunda</div>
-          <div class="n" id="n-pp">—</div>
-          <div class="d" id="d-pp"></div>
-        </div>
-        <div class="lectura">
+        <div class="resultado">
+          <div class="cifra">
+            <div class="et">Personalidad profunda</div>
+            <div class="n" id="n-pp">—</div>
+            <div class="d" id="d-pp"></div>
+          </div>
           <p id="p-lectura"></p>
         </div>
 
@@ -416,17 +432,17 @@
     rotulo(cx, etiqueta, x, y + RADIO + 26);
   }
 
-  function triangulo(cx, x, y, valor, etiqueta, abajo){
-    var h = 46, w = 44, s = abajo ? 1 : -1;
+  function triangulo(cx, x, y, valor, etiqueta, abajo, relleno){
+    var h = 52, w = 48, s = abajo ? 1 : -1;
     cx.beginPath();
     cx.moveTo(x - w, y - s*h/2); cx.lineTo(x + w, y - s*h/2); cx.lineTo(x, y + s*h/2);
     cx.closePath();
-    cx.fillStyle = CREMA; cx.fill();
+    cx.fillStyle = relleno; cx.fill();
     cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
-    cx.fillStyle = TINTA; cx.font = '30px "Instrument Serif", Georgia, serif';
-    cx.fillText(muestra(valor), x, y + (abajo ? -2 : 6));
+    cx.fillStyle = CREMA; cx.font = '30px "Instrument Serif", Georgia, serif';
+    cx.fillText(muestra(valor), x, y + (abajo ? -4 : 8));
     cx.fillStyle = TENUE; cx.font = '500 15px Inter, sans-serif';
-    rotulo(cx, etiqueta, x, y + 46);
+    rotulo(cx, etiqueta, x, y + 52);
   }
 
   function linea(cx, x1, y1, x2, y2){
@@ -444,6 +460,15 @@
     cx.fillText("Mapa de los Arquetipos", W/2, 120);
     cx.fillStyle = VINO; cx.font = '400 24px Inter, sans-serif';
     cx.fillText("Fecha de nacimiento: " + fecha, W/2, 170);
+
+    // la mitad de abajo del mapa es la zona de la Mascara
+    cx.fillStyle = "rgba(172,56,87,.06)";
+    cx.fillRect(60, Y_MID, W - 120, H - Y_MID - 200);
+    cx.textAlign = "left";
+    cx.fillStyle = VINO; cx.font = 'italic 30px "Instrument Serif", Georgia, serif';
+    cx.fillText("Espejo", 70, 250);
+    cx.fillText("Máscara", 70, H - 170);
+    cx.textAlign = "center";
 
     // las lineas van primero, para que los circulos las tapen
     linea(cx, XL, Y_TOP, XR, Y_TOP);            // fila de arriba
@@ -471,11 +496,11 @@
     circulo(cx, X2, Y_R1, m.ces, "C.E.S.");
     circulo(cx, XF, Y_R1 - 20, m.busqEmo, "Búsqueda Emocional");
     circulo(cx, XC, Y_NE, m.ne, "Nudo Emocional");
-    triangulo(cx, XL, Y_MID, m.res, "Resistencia", false);
+    triangulo(cx, XL, Y_MID, m.res, "Resistencia", false, VINO);
     circulo(cx, X1, Y_MID, m.dia,  "Día");
     circulo(cx, XC, Y_MID, m.mes,  "Mes");
     circulo(cx, X2, Y_MID, m.anio, "Año");
-    triangulo(cx, XR, Y_MID, m.pp, "Personalidad Profunda", true);
+    triangulo(cx, XR, Y_MID, m.pp, "Personalidad Profunda", true, TINTA);
     circulo(cx, XC, Y_ND, m.nd, "Nudo de Dolor");
     circulo(cx, X1, Y_R2, m.cid, "C.I.D.");
     circulo(cx, X2, Y_R2, m.ced, "C.E.D.");
