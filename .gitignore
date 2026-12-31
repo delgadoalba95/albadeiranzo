@@ -8,3 +8,6 @@ fotos/alba-avatar.jpg
 
 # Automatizaciones internas: el repo es publico, esto no se publica
 scripts/
+
+# Mapas y documentos personales: el repo es publico
+*.pdf
