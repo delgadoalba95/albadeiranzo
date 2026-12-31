@@ -135,10 +135,6 @@
   .lectura h3{font-size:1.3rem;color:var(--crema);margin-bottom:8px}
   .lectura p{color:#E0CFCC;margin:0}
   .et-prof{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 6px}
-  .descarga{margin:26px 0 0;text-align:center}
-  .descarga canvas{display:none}
-  .descarga .previa-tit{font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;color:var(--rosa);margin:0 0 14px}
-  .descarga img{display:block;width:100%;max-width:300px;margin:0 auto 18px;border-radius:14px;border:1px solid rgba(232,201,207,.22)}
   .error-calc{margin:16px 0 0;color:#F3B9C5;font-size:.92rem;display:none}
   .error-calc.vista{display:block}
 
@@ -169,7 +165,7 @@
     <div class="nav-links">
       <a href="#historia">Mi historia</a>
       <a href="#herramientas">Herramientas</a>
-      <a href="#numerologia">Tu numerología</a>
+      <a href="#numerologia">Numerología de los arquetipos</a>
       <a class="btn" href="#llamada">Reservar llamada</a>
     </div>
   </div>
@@ -225,7 +221,7 @@
       <div class="pildora"><b>Coaching</b><span>Para que la conversación acabe en movimiento, no en teoría.</span></div>
       <div class="pildora"><b>Geniotipo</b><span>Tus capacidades creativas innatas y por dónde va tu vocación.</span></div>
       <div class="pildora"><b>Astrología</b><span>Un mapa energético y profundo de quién eres y de lo que has venido a hacer.</span></div>
-      <div class="pildora"><b>Numerología</b><span>Cómo eres en las distintas áreas de tu vida y qué bloqueos psicológicos arrastras. Abajo puedes sacar la tuya.</span></div>
+      <div class="pildora"><b>Numerología de los arquetipos</b><span>Cómo eres en las distintas áreas de tu vida y qué bloqueos psicológicos arrastras. Abajo puedes sacar la tuya.</span></div>
       <div class="pildora"><b>Árbol transgeneracional</b><span>Con las fechas de tus familiares, entender las creencias que heredaste y que hoy te limitan.</span></div>
       <div class="pildora"><b>Diseño humano</b><span>Cómo está diseñada tu energía para tomar decisiones.</span></div>
       <div class="pildora"><b>Constelaciones familiares</b><span>Introducción: ver el sistema familiar entero, no solo tu trozo.</span></div>
@@ -262,14 +258,7 @@
           <p id="p-lectura"></p>
         </div>
 
-        <div class="descarga">
-          <canvas id="lienzo" width="1080" height="1350"></canvas>
-          <p class="previa-tit">Tu carta, lista para guardar</p>
-          <img id="previa" alt="Previsualización de tu carta">
-          <a class="btn" id="bajar" download="personalidad-profunda.png">Descargar mi carta en PNG</a>
-        </div>
 
-        <p class="aviso-calc" style="margin-top:20px">Esto es una puerta de entrada, no un diagnóstico. El número abre la pregunta; el mapa entero y lo que significa para ti lo vemos en la llamada.</p>
       </div>
     </div>
   </div>
@@ -354,86 +343,6 @@
     22:["El salto","No encajas en el molde, y esa es la buena noticia."]
   };
 
-  var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio",
-               "agosto","septiembre","octubre","noviembre","diciembre"];
-
-  var CREMA="#F7EDEA", ROSA="#E8C9CF", TINTA="#211518", VINO="#AC3857", TENUE="#C9B5B8";
-
-  function texto(cx, txt, x, y, ancho, alto){
-    var palabras = txt.split(" "), linea = "", lineas = [];
-    for(var i=0;i<palabras.length;i++){
-      var prueba = linea ? linea + " " + palabras[i] : palabras[i];
-      if(cx.measureText(prueba).width > ancho && linea){ lineas.push(linea); linea = palabras[i]; }
-      else { linea = prueba; }
-    }
-    if(linea) lineas.push(linea);
-    for(var j=0;j<lineas.length;j++) cx.fillText(lineas[j], x, y + j*alto);
-    return y + lineas.length*alto;
-  }
-
-  function espaciado(cx, txt, x, y, sep){
-    var total = 0, i;
-    for(i=0;i<txt.length;i++) total += cx.measureText(txt[i]).width + sep;
-    total -= sep;
-    var px = x - total/2;
-    for(i=0;i<txt.length;i++){
-      cx.fillText(txt[i], px + cx.measureText(txt[i]).width/2, y);
-      px += cx.measureText(txt[i]).width + sep;
-    }
-  }
-
-  function dibujar(d){
-    var c = document.getElementById("lienzo"), cx = c.getContext("2d");
-    var W = c.width, H = c.height, mitad = W/2;
-
-    cx.fillStyle = TINTA; cx.fillRect(0,0,W,H);
-    var brillo = cx.createRadialGradient(W*0.74,H*0.18,0,W*0.74,H*0.18,W*0.95);
-    brillo.addColorStop(0,"rgba(172,56,87,.46)"); brillo.addColorStop(1,"rgba(172,56,87,0)");
-    cx.fillStyle = brillo; cx.fillRect(0,0,W,H);
-
-    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 2;
-    cx.strokeRect(44,44,W-88,H-88);
-    cx.textAlign = "center";
-
-    cx.save();
-    var esc = 1.35;
-    cx.translate(mitad - 32*esc, 168 - 32*esc); cx.scale(esc, esc);
-    cx.strokeStyle = ROSA; cx.lineWidth = 1.5/esc;
-    cx.stroke(new Path2D("M38.5 14a19 19 0 1 0 0 36 23 23 0 0 1 0-36z"));
-    cx.fillStyle = ROSA;
-    cx.beginPath(); cx.arc(20,22,1.8,0,7); cx.fill();
-    cx.beginPath(); cx.arc(16,42,1.2,0,7); cx.fill();
-    cx.restore();
-
-    cx.fillStyle = ROSA; cx.font = '500 22px Inter, sans-serif';
-    espaciado(cx, "ALBA D. IRANZO", mitad, 252, 5);
-
-    cx.fillStyle = CREMA; cx.font = '66px "Instrument Serif", Georgia, serif';
-    cx.fillText("Tu personalidad profunda", mitad, 338);
-
-    cx.fillStyle = TENUE; cx.font = '300 26px Inter, sans-serif';
-    cx.fillText(d.fecha, mitad, 386);
-
-    cx.fillStyle = CREMA; cx.font = '300px "Instrument Serif", Georgia, serif';
-    cx.fillText(String(d.numero), mitad, 700);
-
-    cx.fillStyle = ROSA; cx.font = '500 20px Inter, sans-serif';
-    espaciado(cx, "DE LOS 22 ARQUETIPOS", mitad, 752, 4);
-
-    cx.strokeStyle = "rgba(232,201,207,.26)"; cx.lineWidth = 1.4;
-    cx.beginPath(); cx.moveTo(220,820); cx.lineTo(W-220,820); cx.stroke();
-
-    cx.fillStyle = CREMA; cx.font = 'italic 60px "Instrument Serif", Georgia, serif';
-    var y = texto(cx, d.titulo, mitad, 902, W-260, 68);
-
-    cx.fillStyle = "#E0CFCC"; cx.font = '300 33px Inter, sans-serif';
-    texto(cx, d.frase, mitad, y + 48, W-280, 50);
-
-    cx.fillStyle = ROSA; cx.font = '500 21px Inter, sans-serif';
-    espaciado(cx, "ALBADEIRANZO.COM", mitad, H-92, 5);
-  }
-
-  var urlPrevia = null;
   var form = document.getElementById("form-num");
   if(!form) return;
   var campo  = document.getElementById("fnac");
@@ -469,39 +378,7 @@
     document.getElementById("p-lectura").textContent = arq[1];
     salida.classList.add("vista");
 
-    var datos = {
-      fecha: dia + " de " + MESES[mes-1] + " de " + anio,
-      numero: n, titulo: arq[0], frase: arq[1]
-    };
-
-    // Las fuentes tienen que estar cargadas antes de pintar el canvas,
-    // si no el navegador dibuja con la de respaldo y queda otra cosa.
-    var listas = document.fonts
-      ? Promise.all([
-          document.fonts.load('400 300px "Instrument Serif"'),
-          document.fonts.load('italic 400 60px "Instrument Serif"'),
-          document.fonts.load('300 33px "Inter"'),
-          document.fonts.load('500 22px "Inter"')
-        ]).catch(function(){ return null; })
-      : Promise.resolve(null);
-
-    listas.then(function(){
-      dibujar(datos);
-      var c2 = document.getElementById("lienzo");
-      document.getElementById("previa").src = c2.toDataURL("image/png");
-      var enlace = document.getElementById("bajar");
-      enlace.download = "personalidad-profunda-" + n + ".png";
-      if(c2.toBlob){
-        c2.toBlob(function(blob){
-          if(urlPrevia) URL.revokeObjectURL(urlPrevia);
-          urlPrevia = URL.createObjectURL(blob);
-          enlace.href = urlPrevia;
-        }, "image/png");
-      } else {
-        enlace.href = c2.toDataURL("image/png");
-      }
-      salida.scrollIntoView({behavior:"smooth", block:"nearest"});
-    });
+    salida.scrollIntoView({behavior:"smooth", block:"nearest"});
   });
 
   document.getElementById("anio-pie").textContent = new Date().getFullYear();
