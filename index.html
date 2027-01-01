@@ -443,20 +443,24 @@
 
   function triangulo(cx, x, y, valor, etiqueta, abajo, relleno){
     // abajo = el vertice apunta hacia abajo, asi que la parte ancha esta arriba
-    var h = 74, w = 54, s = abajo ? 1 : -1;
-    var cy = y - s*h/2;                       // centro de la base
+    var h = 80, w = 60, s = abajo ? 1 : -1;
+    var cy = y - s*h/2;                       // la linea de la base
     cx.beginPath();
     cx.moveTo(x - w, cy); cx.lineTo(x + w, cy); cx.lineTo(x, y + s*h/2);
     cx.closePath();
     cx.fillStyle = relleno; cx.fill();
     cx.strokeStyle = TINTA; cx.lineWidth = 2; cx.stroke();
     var txt = muestra(valor);
+    // El numero va centrado en el baricentro, a un tercio de la base: ahi el
+    // triangulo tiene anchura de sobra y el texto no roza ningun lado.
+    // textBaseline "middle" centra el texto de verdad, sin calcular a ojo.
     cx.fillStyle = CREMA;
-    cx.font = (txt.length > 3 ? '22px' : '30px') + ' "Instrument Serif", Georgia, serif';
-    // el numero va cerca de la base, que es donde hay anchura de sobra
-    cx.fillText(txt, x, cy + s*(txt.length > 3 ? 22 : 26));
+    cx.textBaseline = "middle";
+    cx.font = (txt.length > 3 ? '21px' : '29px') + ' "Instrument Serif", Georgia, serif';
+    cx.fillText(txt, x, cy + s*(h/3));
+    cx.textBaseline = "alphabetic";
     cx.fillStyle = TENUE; cx.font = '500 13px Inter, sans-serif';
-    rotulo(cx, etiqueta, x, y + 54);
+    rotulo(cx, etiqueta, x, y + 58);
   }
 
   function linea(cx, x1, y1, x2, y2){
