@@ -341,7 +341,7 @@
   // --- Sistema de los 22 arquetipos ------------------------------------
   // Los numeros especiales no se reducen: se escriben "26/8". Pero para
   // seguir calculando se usa siempre el numero de la base (el reducido).
-  var ESPECIALES = [26, 30, 33];
+  var ESPECIALES = [26, 30, 33, 40, 44];
 
   function base(n){                       // valor de la base: reduce siempre
     while(n > 22) n = String(n).split("").reduce(function(a,d){ return a + (+d); }, 0);
